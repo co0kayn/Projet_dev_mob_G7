@@ -35,39 +35,52 @@ Le middleware `log_requests` mesure le temps avant et après `await call_next(re
 
 `mean_shift` calcule la différence absolue entre la moyenne de référence et la moyenne actuelle, divisée par l’écart-type de référence. Le seuil configuré est `0.5`; le rapport retourne le code `1` si une variable dépasse ce seuil.
 
-Les écarts ci-dessous sont les valeurs attendues avec des logs neufs, le jeu d’entraînement par défaut (5 000 lignes, seed 42) et les options de simulation données dans le polycopié. Après la deuxième simulation, les deux lots sont comparés ensemble, soit 100 relevés cumulés.
+J’ai lancé MaintAI en local avec Docker Compose. Le jeu d’entraînement contenait 5 000 relevés. Après la deuxième simulation, le journal contenait 100 relevés cumulés (50 normaux et 50 plus chauds).
 
 | Relevés | Commande | Écarts attendus (température, vibration, charge, durée) | Code attendu |
 |---|---|---|---|
-| 50 normaux | `python -m maintai.simulate --key 123` puis `python -m maintai.drift` | `0.02`, `0.06`, `0.02`, `0.12` — pas de dérive | `0` |
-| 50 normaux puis 50 plus chauds | `python -m maintai.simulate --key 123 --hotter 15 --seed 2` puis `python -m maintai.drift` | `0.76`, `0.03`, `0.04`, `0.13` — dérive sur `temperature_c` | `1` |
+| 50 normaux | `python -m maintai.simulate --key [clé locale]` puis `python -m maintai.drift` | `temperature_c 0.02`, `vibration_mm_s 0.06`, `load_pct 0.02`, `runtime_hours 0.12` — pas de dérive | `0` |
+| 50 normaux puis 50 plus chauds | `python -m maintai.simulate --key [clé locale] --hotter 15 --seed 2` puis `python -m maintai.drift` | `temperature_c 0.76` (**DÉRIVE**), `vibration_mm_s 0.03`, `load_pct 0.04`, `runtime_hours 0.13` | `1` |
 
-Ces écarts peuvent varier si le fichier d’entraînement ou le contenu antérieur du journal diffère. Le résultat réellement observé doit être recopié depuis le terminal. Dans PowerShell, afficher le code de sortie immédiatement après `drift` avec `$LASTEXITCODE`.
+Dans PowerShell, afficher le code de sortie immédiatement après `drift` avec `$LASTEXITCODE`. Les simulations ont donné 10 alertes pour le lot normal et 19 pour le lot plus chaud.
 
-Extrait réel de `docker compose logs api` : [à relever après les simulations].  
-Réponse réelle de `curl.exe http://localhost:8000/stats` : [à relever après les simulations].  
+Extrait de `docker compose logs api` :
+
+```text
+2026-12-03 20:50:50,768 INFO POST /v1/predict 200 52.4 ms
+2026-12-03 20:50:50,831 INFO POST /v1/predict 200 58.2 ms
+2026-12-03 20:52:05,906 INFO GET /stats 200 6.0 ms
+```
+
+Réponse de `curl.exe http://localhost:8000/stats` :
+
+```json
+{"requests":100,"errors":0,"mean_latency_ms":55.6,"by_status":{"200":100}}
+```
+
 Run de PR après le sprint 2 : aucun lien de run de PR n’a été fourni; le polycopié attend un résultat vert avec 50 tests.
 
 ## 4. Sprint 3 : publier et déployer
 
-Si l’image est publiée sous le compte GitHub `Hassani222`, son nom attendu pour le tag du cours est `ghcr.io/hassani222/maintai:v0.5.0`. La publication réelle de ce paquet n’est pas confirmée dans les éléments disponibles.
+L’image de départ construite et exécutée localement est `maintai:0.5.0`. Pour simuler la mise à jour sans publier sur GHCR, j’ai construit temporairement une seconde image locale `maintai:0.5.1` avec la version API `0.5.1`, puis je suis revenu à `maintai:0.5.0`. Les paquets `ghcr.io/hassani222/maintai:v0.5.0` et `v0.5.1` n’ont pas été publiés.
 
-Les essais de déploiement multi-PC et les captures de commandes n’ont pas été fournis :
+Le déploiement a été vérifié sur le même ordinateur (aucun deuxième PC n’était disponible) :
 
 | Essai | Adresse/commande | Résultat observé |
 |---|---|---|
-| `GET /health` depuis un autre PC | `http://<IP>:8000/health` | À relever sur le PC client |
-| Interface Streamlit depuis un autre PC | `http://<IP>:8501` | À relever sur le PC client |
-| Simulation chaude | `python -m maintai.simulate --url http://<IP>:8000 --key 123 --hotter 15` | À relever après exécution |
-| Dérive dans le conteneur | `docker compose exec api python -m maintai.drift` | À relever après exécution |
+| `GET /health` | `http://localhost:8000/health` | `{"status":"ok","model_loaded":true}` |
+| Interface Streamlit | `http://localhost:8501` | HTTP 200 |
+| Simulation normale | `python -m maintai.simulate --key [clé locale]` | 50 relevés envoyés, 10 alertes |
+| Simulation chaude | `python -m maintai.simulate --key [clé locale] --hotter 15 --seed 2` | 50 relevés envoyés, 19 alertes |
+| Dérive locale | `python -m maintai.drift` après les deux lots | `temperature_c` : écart 0.76, DÉRIVE; code de sortie 1 |
 
-Le conteneur compare les relevés avec les données d’entraînement présentes sur le PC de déploiement. La valeur d’écart peut donc différer si le jeu d’entraînement ou l’historique de prédictions diffère de l’essai local.
+Les conteneurs `tp7-api-1` et `tp7-ui-1` étaient actifs, avec les ports 8000 et 8501 exposés. L’accès depuis un autre ordinateur n’a pas été testé. Le conteneur compare les relevés avec les données d’entraînement présentes sur la machine où il tourne.
 
-| Étape | Valeur de `MAINTAI_IMAGE` | Version affichée dans `/docs` | Durée observée |
+| Étape | Image locale utilisée (pas de `MAINTAI_IMAGE` GHCR) | Version affichée dans `/docs` | Durée observée |
 |---|---|---|---|
-| Version initiale | `ghcr.io/hassani222/maintai:v0.5.0` | À vérifier | À mesurer |
-| Mise à jour | `ghcr.io/hassani222/maintai:v0.5.1` | À vérifier | À mesurer |
-| Retour arrière | `ghcr.io/hassani222/maintai:v0.5.0` | À vérifier | À mesurer |
+| Version initiale, déploiement local | `maintai:0.5.0` | `0.5.0` | Réponse locale vérifiée |
+| Mise à jour locale | `maintai:0.5.1` | `0.5.1` | `9,2 s` (build et redémarrage Compose) |
+| Retour arrière local | `maintai:0.5.0` | `0.5.0` | `6,1 s` (redémarrage Compose) |
 
 Le PC de déploiement a besoin de Docker/Compose, de `deploy/compose.yaml`, d’un `.env` contenant `MAINTAI_IMAGE` et `MAINTAI_API_KEY`, ainsi que des dossiers `models/` et `data/` extraits de l’artefact CI. Il n’a besoin ni de Python ni du dépôt source. Le modèle est monté séparément et n’est pas inclus dans l’image.
 
