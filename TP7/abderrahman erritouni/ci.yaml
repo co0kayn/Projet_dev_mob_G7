@@ -1,0 +1,57 @@
+# Intégration continue de MaintAI (TP7).
+# GitHub ne lit ce fichier qu'à la racine du dépôt : .github/workflows/ci.yml
+# À chaque push sur main et à chaque pull request : lint, entraînement, tests, image Docker.
+# À chaque tag v* (v0.5.0, v0.5.1...) : l'image est en plus publiée sur ghcr.io.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+defaults:
+  run:
+    working-directory: TP/TP7          # le projet est dans ce dossier du dépôt
+
+jobs:
+  test:
+    runs-on: ubuntu-latest             # une machine Linux neuve, prêtée par GitHub
+    steps:
+      - uses: actions/checkout@v5      # 1. récupérer le code du commit
+      - uses: actions/setup-python@v6  # 2. installer Python, comme sur nos PC
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: TP/TP7/requirements.txt
+      - run: pip install -r requirements.txt   # 3. les bibliothèques...
+      - run: pip install -e .                  #    ...puis le package en mode éditable
+      - run: ruff check maintai tests ui       # 4. le style
+      - run: python -m maintai.dataset         # 5. les données...
+      - run: python -m maintai.train           #    ...puis le modèle
+      - run: python -m pytest                  # 6. les tests
+      - uses: actions/upload-artifact@v6       # 7. le modèle produit, téléchargeable depuis la page du run
+        with:
+          name: maintai-modele
+          path: |
+            TP/TP7/models/
+            TP/TP7/data/sensors.csv
+
+  image:
+    needs: test                        # seulement si le job test est vert
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read                   # lire le code du dépôt
+      packages: write                  # publier l'image sur ghcr.io
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t maintai:ci .
+      - name: Publier l'image (tags v* seulement)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/maintai:${GITHUB_REF_NAME}
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag maintai:ci "$IMAGE"
+          docker push "$IMAGE"
+          echo "Image publiée : $IMAGE"
