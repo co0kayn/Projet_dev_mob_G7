@@ -27,7 +27,9 @@ Le workflow [`ci.yml`](https://github.com/Hassani222/dev_TP-/blob/main/.github/w
 | Étape rouge et tests en échec | Non observés. Le polycopié indique que le run intermédiaire du sprint 1 doit montrer 5 tests de surveillance en échec avant leur implémentation; ce n’est pas l’état final du code. |
 | Étapes/job « skipped » | Aucun run rouge disponible. Si `test` échoue, le job `image` est ignoré grâce à `needs: test`. |
 
-Résultats CI reproduits localement : Ruff passe; le dataset et l’entraînement passent; pytest termine avec `50 passed, 4 warnings`. Le build Compose de `maintai:0.5.0` et le build Compose sous le tag `maintai:ci` passent. Le `docker build -t maintai:ci .` direct a échoué deux fois car Docker Hub ne résolvait pas (`auth.docker.io`/`registry-1.docker.io`); l’image `maintai:ci` a ensuite été construite avec succès par Compose en utilisant le cache local.
+Résultats GitHub Actions sur le push de `main` : [run 47208695405](https://github.com/Hassani222/dev_TP-/actions/runs/47208695405), commit `b7e4e0f`, terminé avec succès en `2 min 25 s`. Les jobs `test` et `image` ont réussi; `docker build -t maintai:ci .` a réussi sur GitHub. L’étape « Publier l’image » a été ignorée parce que le push était sur `main`, pas un tag `v*`. Aucun run de pull request rouge n’a été effectué; les 5 échecs du polycopié correspondent à l’état intermédiaire avant le sprint 2.
+
+En local, Ruff passe; le dataset et l’entraînement passent; pytest termine avec `50 passed, 4 warnings`. Le build Compose de `maintai:0.5.0` et le build du tag `maintai:ci` passent. Le `docker build -t maintai:ci .` local a échoué deux fois à cause de la résolution DNS de Docker Hub, puis le build équivalent avec Compose a réussi; le build direct a réussi sur GitHub Actions.
 
 GitHub ne charge un workflow que depuis `.github/workflows/` à la racine du dépôt. Si le dossier `.github` est déplacé sous `TP7/`, l’onglet Actions ne détecte pas le workflow. Une PR rouge ne doit pas être fusionnée car les contrôles configurés n’ont pas réussi.
 
@@ -60,7 +62,7 @@ Réponse de `curl.exe http://localhost:8000/stats` :
 {"requests":100,"errors":0,"mean_latency_ms":55.6,"by_status":{"200":100}}
 ```
 
-Run de PR après le sprint 2 : aucun run de PR n’a été effectué ou fourni. Le résultat local équivalent est vert : Ruff passe et les 50 tests passent.
+Run de PR après le sprint 2 : aucune PR n’a été ouverte. Le run de push sur `main` indiqué ci-dessus est vert; il confirme Ruff, dataset, entraînement, les 50 tests, l’artefact et le build de l’image.
 
 ## 4. Sprint 3 : publier et déployer
 
@@ -113,12 +115,12 @@ L’ADR 006 retient une image Docker versionnée, publiée par la CI pour chaque
 
 ## 8. Rendu Git
 
-- Dépôt personnel du projet : [Hassani222/dev_TP-](https://github.com/Hassani222/dev_TP-), commit `be26faf`.
-- Dossier de rendu ajouté au dépôt de groupe : [TP7/safaa hassani](https://github.com/co0kayn/Projet_dev_mob_G7/tree/main/TP7/safaa%20hassani), dernier commit `0b07ca9` avant cette mise à jour.
+- Dépôt personnel du projet : [Hassani222/dev_TP-](https://github.com/Hassani222/dev_TP-), branche `main`.
+- Dossier de rendu : [TP7/safaa hassani](https://github.com/co0kayn/Projet_dev_mob_G7/tree/main/TP7/safaa%20hassani) dans le dépôt de groupe, branche `main`.
 - Pull request et statut vert d’une PR : aucune PR n’a été fournie; le travail a été poussé directement sur `main`.
 - Tag `tp7` : sa création/p publication n’est pas confirmée.
 - `.env`, `models/`, `logs/`, `data/*.csv` : exclus du commit et ignorés par Git; le `.env` reste local.
 
 ## 9. Limites de la simulation
 
-Les validations locales sont faites : lint, 50 tests, entraînement, détection de dérive, image `maintai:0.5.0`/`maintai:ci`, bascule locale `0.5.1` et retour arrière. Aucun run de pull request ni paquet GHCR public n’a été produit; la publication et les permissions GHCR demandent un tag/pipeline GitHub réel. L’accès depuis un autre PC n’a pas été testé. Le build Docker direct a été bloqué par la résolution DNS Docker Hub, même si la construction avec Compose et le cache local a réussi.
+Les validations locales sont faites : lint, entraînement, 50 tests, dérive, images et bascule locale `0.5.1` suivie du retour arrière. Le run GitHub Actions sur `main` est vert. Il reste à ouvrir une pull request si le cours l’exige, pousser un tag `v*` pour publier réellement le paquet GHCR, puis vérifier l’accès depuis un autre PC. Le push sur `main` ne publie pas l’image, comme le montre l’étape ignorée du run.
