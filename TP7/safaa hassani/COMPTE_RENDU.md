@@ -15,7 +15,7 @@ pip install -e .
 python -m pytest
 ```
 
-Le résultat attendu après complétion du TP est `50 passed`. Le résultat d’une exécution locale n’a pas été consigné dans les éléments fournis pour ce compte rendu.
+Résultats locaux de la séquence CI : génération de 5 000 relevés (taux de panne `13.6%`), entraînement terminé avec accuracy `0.904`, recall `0.75`, precision `0.622` (seuil `0.3`), puis `50 passed` en `64.28s`. Ruff a répondu `All checks passed!`. Pytest a affiché 4 avertissements de bibliothèques (Starlette/httpx, SQLAlchemy et schéma MLflow), sans échec.
 
 ## 2. Sprint 1 : le fichier ci.yml
 
@@ -23,9 +23,11 @@ Le workflow [`ci.yml`](https://github.com/Hassani222/dev_TP-/blob/main/.github/w
 
 | Question sur le premier run de PR | Résultat pour ce travail |
 |---|---|
-| Lien et durée | Aucun run de pull request n’a été fourni. |
-| Étape rouge et tests en échec | Non observés. Le polycopié prévoit 5 tests en échec au sprint 1 avant l’implémentation de la surveillance; copier la sortie réelle d’Actions si ce run a été réalisé. |
-| Étapes/job « skipped » | Non observés. Le job `image` attend `test` et sera ignoré si `test` échoue. |
+| Lien et durée | Aucun run de pull request n’a été effectué ou fourni; le dépôt a reçu des pushes directs sur `main`. |
+| Étape rouge et tests en échec | Non observés. Le polycopié indique que le run intermédiaire du sprint 1 doit montrer 5 tests de surveillance en échec avant leur implémentation; ce n’est pas l’état final du code. |
+| Étapes/job « skipped » | Aucun run rouge disponible. Si `test` échoue, le job `image` est ignoré grâce à `needs: test`. |
+
+Résultats CI reproduits localement : Ruff passe; le dataset et l’entraînement passent; pytest termine avec `50 passed, 4 warnings`. Le build Compose de `maintai:0.5.0` et le build Compose sous le tag `maintai:ci` passent. Le `docker build -t maintai:ci .` direct a échoué deux fois car Docker Hub ne résolvait pas (`auth.docker.io`/`registry-1.docker.io`); l’image `maintai:ci` a ensuite été construite avec succès par Compose en utilisant le cache local.
 
 GitHub ne charge un workflow que depuis `.github/workflows/` à la racine du dépôt. Si le dossier `.github` est déplacé sous `TP7/`, l’onglet Actions ne détecte pas le workflow. Une PR rouge ne doit pas être fusionnée car les contrôles configurés n’ont pas réussi.
 
@@ -37,7 +39,7 @@ Le middleware `log_requests` mesure le temps avant et après `await call_next(re
 
 J’ai lancé MaintAI en local avec Docker Compose. Le jeu d’entraînement contenait 5 000 relevés. Après la deuxième simulation, le journal contenait 100 relevés cumulés (50 normaux et 50 plus chauds).
 
-| Relevés | Commande | Écarts attendus (température, vibration, charge, durée) | Code attendu |
+| Relevés | Commande | Écarts mesurés (température, vibration, charge, durée) | Code de sortie |
 |---|---|---|---|
 | 50 normaux | `python -m maintai.simulate --key [clé locale]` puis `python -m maintai.drift` | `temperature_c 0.02`, `vibration_mm_s 0.06`, `load_pct 0.02`, `runtime_hours 0.12` — pas de dérive | `0` |
 | 50 normaux puis 50 plus chauds | `python -m maintai.simulate --key [clé locale] --hotter 15 --seed 2` puis `python -m maintai.drift` | `temperature_c 0.76` (**DÉRIVE**), `vibration_mm_s 0.03`, `load_pct 0.04`, `runtime_hours 0.13` | `1` |
@@ -58,7 +60,7 @@ Réponse de `curl.exe http://localhost:8000/stats` :
 {"requests":100,"errors":0,"mean_latency_ms":55.6,"by_status":{"200":100}}
 ```
 
-Run de PR après le sprint 2 : aucun lien de run de PR n’a été fourni; le polycopié attend un résultat vert avec 50 tests.
+Run de PR après le sprint 2 : aucun run de PR n’a été effectué ou fourni. Le résultat local équivalent est vert : Ruff passe et les 50 tests passent.
 
 ## 4. Sprint 3 : publier et déployer
 
@@ -112,11 +114,11 @@ L’ADR 006 retient une image Docker versionnée, publiée par la CI pour chaque
 ## 8. Rendu Git
 
 - Dépôt personnel du projet : [Hassani222/dev_TP-](https://github.com/Hassani222/dev_TP-), commit `be26faf`.
-- Dossier de rendu ajouté au dépôt de groupe : [TP7/safaa hassani](https://github.com/co0kayn/Projet_dev_mob_G7/tree/main/TP7/safaa%20hassani), commit `72c54c1`.
+- Dossier de rendu ajouté au dépôt de groupe : [TP7/safaa hassani](https://github.com/co0kayn/Projet_dev_mob_G7/tree/main/TP7/safaa%20hassani), dernier commit `0b07ca9` avant cette mise à jour.
 - Pull request et statut vert d’une PR : aucune PR n’a été fournie; le travail a été poussé directement sur `main`.
 - Tag `tp7` : sa création/p publication n’est pas confirmée.
 - `.env`, `models/`, `logs/`, `data/*.csv` : exclus du commit et ignorés par Git; le `.env` reste local.
 
-## 9. Ce qui reste à vérifier ou à compléter
+## 9. Limites de la simulation
 
-Après avoir lancé le TP, ajouter les sorties réelles de `/stats` et `docker compose logs api`, les liens/durées des runs Actions, les réponses obtenues depuis un autre PC et les versions `/docs` pendant la mise à jour et le retour arrière. Les valeurs d’écart dans la section 3 sont des résultats attendus calculés à partir des paramètres par défaut, pas une capture de ton exécution.
+Les validations locales sont faites : lint, 50 tests, entraînement, détection de dérive, image `maintai:0.5.0`/`maintai:ci`, bascule locale `0.5.1` et retour arrière. Aucun run de pull request ni paquet GHCR public n’a été produit; la publication et les permissions GHCR demandent un tag/pipeline GitHub réel. L’accès depuis un autre PC n’a pas été testé. Le build Docker direct a été bloqué par la résolution DNS Docker Hub, même si la construction avec Compose et le cache local a réussi.
