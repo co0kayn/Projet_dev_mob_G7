@@ -66,7 +66,9 @@ Run de PR après le sprint 2 : aucune PR n’a été ouverte. Le run de push sur
 
 ## 4. Sprint 3 : publier et déployer
 
-L’image de départ construite et exécutée localement est `maintai:0.5.0`. Pour simuler la mise à jour sans publier sur GHCR, j’ai construit temporairement une seconde image locale `maintai:0.5.1` avec la version API `0.5.1`, puis je suis revenu à `maintai:0.5.0`. Les paquets `ghcr.io/hassani222/maintai:v0.5.0` et `v0.5.1` n’ont pas été publiés.
+L’image `ghcr.io/hassani222/maintai:v0.5.0` a été publiée après le push du tag `v0.5.0`. Le [run Actions du tag](https://github.com/Hassani222/dev_TP-/actions/runs/47213827556) est vert : les tests et la publication ont réussi. Une requête anonyme au registre renvoie HTTP 401 : le paquet est publié mais encore privé. Pour satisfaire le cours, il faut le rendre public dans GitHub : profil `Hassani222` → Packages → `maintai` → Package settings → Change visibility → Public.
+
+Pour tester la mise à jour/retour arrière localement, j’ai aussi construit temporairement une seconde image `maintai:0.5.1` avec la version API `0.5.1`, puis je suis revenu à `maintai:0.5.0`. Ces images de simulation locale ne sont pas les tags GHCR.
 
 Le déploiement a été vérifié sur le même ordinateur (aucun deuxième PC n’était disponible) :
 
@@ -118,9 +120,9 @@ L’ADR 006 retient une image Docker versionnée, publiée par la CI pour chaque
 - Dépôt personnel du projet : [Hassani222/dev_TP-](https://github.com/Hassani222/dev_TP-), branche `main`.
 - Dossier de rendu : [TP7/safaa hassani](https://github.com/co0kayn/Projet_dev_mob_G7/tree/main/TP7/safaa%20hassani) dans le dépôt de groupe, branche `main`.
 - Pull request et statut vert d’une PR : aucune PR n’a été fournie; le travail a été poussé directement sur `main`.
-- Tag `tp7` : sa création/p publication n’est pas confirmée.
+- Tag de publication `v0.5.0` : poussé; le tag final `tp7` de rendu n’est pas créé.
 - `.env`, `models/`, `logs/`, `data/*.csv` : exclus du commit et ignorés par Git; le `.env` reste local.
 
 ## 9. Limites de la simulation
 
-Les validations locales sont faites : lint, entraînement, 50 tests, dérive, images et bascule locale `0.5.1` suivie du retour arrière. Le run GitHub Actions sur `main` est vert. Il reste à ouvrir une pull request si le cours l’exige, pousser un tag `v*` pour publier réellement le paquet GHCR, puis vérifier l’accès depuis un autre PC. Le push sur `main` ne publie pas l’image, comme le montre l’étape ignorée du run.
+Les validations locales sont faites : lint, entraînement, 50 tests, dérive, images et bascule locale `0.5.1` suivie du retour arrière. Les runs GitHub Actions sur `main` et sur le tag `v0.5.0` sont verts; le tag a publié l’image GHCR. Il reste à rendre le paquet public dans ses réglages GitHub, ouvrir une pull request si le cours l’exige, puis tester l’accès depuis un autre PC. Le push sur `main` ne publie pas l’image; seule l’exécution du tag l’a publiée.
