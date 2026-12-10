@@ -1,6 +1,6 @@
 # ADR 007 : taille des morceaux pour l'index documentaire
 
-Date : 10/12/2026 · Auteurs : à compléter
+Date : 10/12/2026 · Auteurs :  safaa hassani
 
 ## Contexte
 
