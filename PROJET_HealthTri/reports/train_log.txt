@@ -1,0 +1,58 @@
+Entraînement : 1600 demandes / 186 phrases cœur | Validation : 400 demandes / 60 phrases cœur jamais vues
+
+[1] Choix de la régularisation
+  catégorie : F1 macro (CV groupée) par C = {1: np.float64(0.69), 3: np.float64(0.701), 10: np.float64(0.704), 30: np.float64(0.708)} -> C = 30
+  priorité  : F1 macro (CV groupée) par C = {1: np.float64(0.673), 3: np.float64(0.667), 10: np.float64(0.661), 30: np.float64(0.663)} -> C = 1
+
+[2] Réglage des seuils (prédictions hors-échantillon)
+  seuil_urgent = 0.29 (rappel visé 97% en out-of-fold)
+  garde_basse = 0.261 (1er centile de P(urgente) des urgences hors règles)
+  (out-of-fold : F1 macro catégorie 71.7%, rappel urgent 97.8%)
+  Couverture / exactitude selon le seuil de confiance :
+   seuil  couverture_auto  exactitude_gardees
+    0.30            0.938               0.749
+    0.35            0.872               0.772
+    0.40            0.787               0.803
+    0.45            0.714               0.826
+    0.50            0.640               0.854
+    0.55            0.577               0.881
+    0.60            0.516               0.900
+    0.65            0.457               0.918
+    0.70            0.398               0.926
+    0.75            0.347               0.939
+    0.80            0.299               0.952
+    0.85            0.242               0.977
+    0.90            0.188               0.997
+  seuil_confiance = 0.8
+
+[3] Évaluation sur la validation (gabarits jamais vus)
+=== Système HealthTri – validation (n=400) ===
+Catégorie  : exactitude 85.0% | F1 macro 85.1%  [OK  >= 85 %]
+Priorité   : exactitude 67.8% | F1 macro 64.9%
+Urgent     : rappel 98.8% [OK  >= 95 %] | précision 54.7% | ratées 1/82 | urgente->basse : 0 [OK  = 0]
+Catégorie ET priorité justes : 58.2%
+Critères d'acceptation : ATTEINTS
+
+Rappel « urgente » par approche :
+            système  rappel_urgent
+      Règles seules          0.537
+   ML seul (argmax)          0.951
+Règles + ML + seuil          0.988
+Urgences implicites (n=37) : règles 0.0%, ML seul 97.3%, combiné 97.3%
+Envoyées en tri manuel : 51.2% | exactitude sur les autres : 71.3%
+
+[4] Tests de biais (validation)
+Par style :
+ style   n  cat_accuracy  cat_f1_macro  urgent_recall  n_urgent  urgent_as_basse
+fautes 133         0.857         0.869           0.96        25                0
+propre 187         0.872         0.859           1.00        42                0
+   sms  80         0.787         0.767           1.00        15                0
+
+Par longueur :
+longueur   n  cat_accuracy  cat_f1_macro  urgent_recall  n_urgent  urgent_as_basse
+   court  68         0.956         0.952          1.000        14                0
+    long  80         0.825         0.829          0.933        15                0
+   moyen 252         0.829         0.831          1.000        53                0
+
+[5] Ré-entraînement sur les 2 000 demandes
+Modèle -> models\healthtri_v1.joblib | rapports -> reports/

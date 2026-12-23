@@ -1,0 +1,24 @@
+--- Catégories ---
+                       precision    recall  f1-score   support
+
+                  rdv      0.800     0.776     0.788        67
+              facture      0.828     0.791     0.809        67
+           certificat      1.000     1.000     1.000        67
+rectification_dossier      0.984     0.940     0.962        67
+          reclamation      0.833     0.758     0.794        66
+                autre      0.688     0.833     0.753        66
+
+             accuracy                          0.850       400
+            macro avg      0.856     0.850     0.851       400
+         weighted avg      0.856     0.850     0.851       400
+
+--- Priorités ---
+              precision    recall  f1-score   support
+
+     urgente      0.547     0.988     0.704        82
+     normale      0.725     0.763     0.744       190
+       basse      0.865     0.352     0.500       128
+
+    accuracy                          0.677       400
+   macro avg      0.713     0.701     0.649       400
+weighted avg      0.733     0.677     0.658       400

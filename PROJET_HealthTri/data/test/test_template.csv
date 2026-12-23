@@ -1,0 +1,4 @@
+id,text,category,priority,auteur,style,remarque
+T-X-001,"Bonjour, je voudrais décaler mon rendez-vous du 14/01 avec le Dr Benali, je serai en déplacement. Merci.",rdv,normale,X,propre,
+T-X-002,"bjr ma cicatrice est toute rouge et elle a gonflé depuis hier, je peux voir le chirurgien avant samedi ?",rdv,urgente,X,sms,urgence implicite
+T-X-003,"Rien de pressé : est-ce que vous acceptez les chèques pour régler les factures ?",facture,basse,X,propre,
