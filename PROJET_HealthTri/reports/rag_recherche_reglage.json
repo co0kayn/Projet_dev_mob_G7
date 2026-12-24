@@ -1,0 +1,56 @@
+{
+  "split": "reglage",
+  "classifieur": {
+    "n": 40.0,
+    "exactitude": 0.55,
+    "tri_manuel": 0.6,
+    "n_confiantes": 16.0,
+    "exactitude_confiantes": 0.875
+  },
+  "recherche": [
+    {
+      "moteur": "tfidf",
+      "catégorie": "sans catégorie",
+      "n": 40,
+      "hit@1": 0.225,
+      "hit@3": 0.375,
+      "MRR": 0.349,
+      "faq_gardees": 1.0,
+      "n_hors_faq": 10,
+      "hors_faq_refusees": 0.0
+    },
+    {
+      "moteur": "tfidf",
+      "catégorie": "avec catégorie",
+      "n": 40,
+      "hit@1": 0.375,
+      "hit@3": 0.7,
+      "MRR": 0.545,
+      "faq_gardees": 0.925,
+      "n_hors_faq": 10,
+      "hors_faq_refusees": 0.2
+    },
+    {
+      "moteur": "embeddings",
+      "catégorie": "sans catégorie",
+      "n": 40,
+      "hit@1": 0.75,
+      "hit@3": 0.925,
+      "MRR": 0.834,
+      "faq_gardees": 0.95,
+      "n_hors_faq": 10,
+      "hors_faq_refusees": 0.6
+    },
+    {
+      "moteur": "embeddings",
+      "catégorie": "avec catégorie",
+      "n": 40,
+      "hit@1": 0.825,
+      "hit@3": 0.95,
+      "MRR": 0.887,
+      "faq_gardees": 0.95,
+      "n_hors_faq": 10,
+      "hors_faq_refusees": 0.6
+    }
+  ]
+}
