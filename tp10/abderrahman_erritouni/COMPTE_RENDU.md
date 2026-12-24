@@ -1,6 +1,6 @@
 # Compte rendu · TP10 : MaintAI 1.0, mesuré, expliqué, documenté
 
-**Groupe :** …  ·  **Membres :** …  ·  **Date :** 24/12/2026
+**Groupe :** G7  ·  **Membres :** Abderrahman Erritouni  ·  **Date :** 24/12/2026
 
 ---
 
@@ -233,7 +233,7 @@ Fichier `docs/adr/009-seuil-par-le-cout.md`, reproduit ici :
 
 ### ADR 009 : choisir le seuil d'alerte par le coût des erreurs
 
-Date : 24/12/2026 · Auteurs : [noms du groupe]
+Date : 24/12/2026 · Auteurs : Abderrahman Erritouni
 
 #### Contexte
 Le chef d'atelier trouve qu'il y a trop de pannes imprévues. Les deux erreurs du modèle n'ont pas le même prix :

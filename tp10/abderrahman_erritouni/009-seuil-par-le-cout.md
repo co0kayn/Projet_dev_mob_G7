@@ -1,6 +1,6 @@
 # ADR 009 : choisir le seuil d'alerte par le coût des erreurs
 
-Date : 24/12/2026 · Auteurs : [noms du groupe]
+Date : 24/12/2026 · Auteurs : Abderrahman Erritouni
 
 ## Contexte
 Le chef d'atelier trouve qu'il y a trop de pannes imprévues. Les deux erreurs du modèle n'ont pas le même prix :
