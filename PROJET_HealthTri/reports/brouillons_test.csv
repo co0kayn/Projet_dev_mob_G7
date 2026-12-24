@@ -1,0 +1,499 @@
+﻿id,question,mode,source,attendus,bonne_reponse,reformulation,reformulation_juste,remarques,duree_s,brouillon
+Q-T-01,"Bonsoir, mon épouse aimerait consulter un rhumatologue, elle est libre les lundis. Quelle est la marche à suivre ?",faq,rdv-06,rdv-01;rdv-06;rdv-09,oui,,,"Phrase du LLM écartée : mots absents du message (aupres, facture).",3.3,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Pour une première consultation avec un spécialiste, une lettre de votre médecin traitant est recommandée : elle facilite l'orientation et améliore votre remboursement. Apportez votre carte Vitale, votre carte de mutuelle, vos ordonnances en cours et vos examens récents. Le délai d'attente moyen est de 3 semaines, selon le service.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-02,"dsl je peux pas venir jeudi, jai mon entretien d'embauche, on annule",faq,rdv-02,rdv-02,oui,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Un rendez-vous peut être déplacé ou annulé sans frais jusqu'à 48 heures avant la date prévue, sur le portail patient ou auprès du secrétariat. Moins de 48 heures avant, merci de nous appeler au 01 99 00 12 00. Précisez la date du rendez-vous concerné et vos prochaines disponibilités pour que nous puissions vous proposer un autre créneau.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-03,"La clinique m'a prévenu hier que la consultation n'aurait pas lieu, et maintenant je fais quoi ?",faq,rdv-05,rdv-05,oui,Vous demandez ce que vous devez faire après avoir été prévenu par la clinique que la consultation n'aurait pas lieu hier.,non,,2.8,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message. Vous demandez ce que vous devez faire après avoir été prévenu par la clinique que la consultation n'aurait pas lieu hier.
+
+Lorsque la clinique annule un rendez-vous, vous êtes prioritaire pour une nouvelle date : le secrétariat vous propose un créneau dans les 5 jours ouvrés suivant l'annulation. S'il s'agit d'un contrôle après une opération ou d'un suivi de traitement, signalez-le-nous au 01 99 00 12 00 afin que la demande soit traitée le jour même.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-04,Faut-il réserver pour faire analyser son sang ou on vient directement ?,faq,rdv-08,rdv-08,oui,,,Phrase du LLM écartée : mots absents du message (venir).,2.1,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Les prises de sang se font sans rendez-vous, du lundi au samedi de 7 h à 10 h 30, au laboratoire du rez-de-chaussée. Présentez votre ordonnance, votre carte Vitale et votre carte de mutuelle. L'ordonnance indique si vous devez être à jeun.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-05,"Je suis coincé dans les embouteillages, j'aurai vingt minutes de retard, est-ce un problème ?",faq,rdv-13,rdv-13,oui,Vous demandez si un retard de vingt minutes dans les embouteillages est un problème.,oui,,2.5,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si un retard de vingt minutes dans les embouteillages est un problème.
+
+Si vous êtes en retard, prévenez l'accueil au 01 99 00 12 00 : au-delà de 15 minutes de retard, la consultation peut être reportée. Après 2 absences non signalées, les rendez-vous ne peuvent plus être pris en ligne, mais uniquement par téléphone.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-06,Mon neveu de 15 ans peut-il venir seul voir l'orthopédiste ?,faq,rdv-09,rdv-09,oui,Vous demandez si votre neveu de 15 ans peut venir seul voir l'orthopédiste.,oui,,2.8,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si votre neveu de 15 ans peut venir seul voir l'orthopédiste.
+
+Vous pouvez prendre rendez-vous pour un enfant ou un proche en indiquant son nom, sa date de naissance et le motif de la consultation. Un mineur doit être accompagné d'un parent, ou d'un adulte muni d'une autorisation écrite des parents.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-07,Le médecin reçoit-il le week-end ? Je travaille toute la semaine.,faq,rdv-12,rdv-12,oui,"Vous demandez si le médecin reçoit le week-end, car vous travaillez toute la semaine.",oui,,2.4,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si le médecin reçoit le week-end, car vous travaillez toute la semaine.
+
+Les consultations ont lieu du lundi au vendredi de 8 h 30 à 18 h 30. Le samedi, de 9 h à 12 h, seuls certains médecins consultent : leurs jours de présence sont indiqués sur le portail patient. Une consultation dure en moyenne 20 minutes ; merci d'arriver 15 minutes avant l'heure prévue.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-08,"Une de mes séances de rééducation du genou a sauté, on me la remet quand ?",faq,autre-07,rdv-11,non,,,Phrase du LLM écartée : mots absents du message (recevez).,2.2,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Un renouvellement d'ordonnance, y compris pour des séances de kinésithérapie, est décidé par le médecin qui vous suit. Envoyez votre demande à secretariat@clinique.example avec une copie de l'ordonnance précédente, au moins 5 jours ouvrés avant la fin du traitement. Le médecin peut demander à vous revoir si la dernière consultation date de plus de 6 mois.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-09,Peut-on régler avec une carte bancaire marocaine ?,faq,facture-01,facture-01,oui,,,"Phrase du LLM écartée : mots absents du message (accepte, regulation).",2.1,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Vous pouvez régler par carte bancaire (cartes étrangères acceptées), par chèque, en espèces ou par virement. Le paiement se fait à l'accueil, du lundi au vendredi de 8 h à 18 h, ou en ligne dans la rubrique « Mes factures » du portail patient (portail.clinique.example).
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-10,Le site plante dès que je veux valider ma carte pour payer.,faq,facture-16,facture-16,oui,,,,0.3,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Si votre paiement en ligne est refusé, vérifiez le plafond de votre carte et la validation demandée par votre banque, puis réessayez. Si le problème persiste, vous pouvez régler à l'accueil, par chèque ou par virement. Prévenez le service de facturation au 01 99 00 12 20 avant la date d'échéance pour éviter une relance.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-11,"Vous me devez 85 € depuis trois semaines, ça arrive quand sur mon compte ?",faq,facture-05,facture-05,oui,,,"Phrase du LLM écartée : mots absents du message (facture, paye, recevrez).",2.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Une somme versée en trop est remboursée par virement sous 15 jours ouvrés, après validation par le service de facturation. Déposez votre RIB dans votre espace sécurisé du portail patient ; ne l'envoyez pas par e-mail. Si ce délai est dépassé, appelez le 01 99 00 12 20.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-12,Un courrier d'huissier m'attendait ce soir pour une somme que je ne dois pas.,faq,facture-14,facture-14,oui,,,,0.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Si vous avez reçu une mise en demeure ou l'annonce du passage d'un huissier, appelez le jour même le service de facturation au 01 99 00 12 20, du lundi au vendredi de 9 h à 17 h, avec votre numéro de facture et votre preuve de paiement. La procédure est suspendue pendant la vérification.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-13,jai jamais voulu de chambre seul et vous me comptez 60 € par nuit en plus,faq,facture-12,facture-12,oui,,,,0.3,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Le supplément pour chambre individuelle n'est facturé que si vous avez signé une demande à l'admission. Si vous ne l'avez pas demandé, écrivez à facturation@clinique.example : après vérification du formulaire d'admission, le supplément est retiré de la facture.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-14,"Le spécialiste m'a pris bien plus que le tarif de la sécu, c'est légal ?",faq,facture-09,facture-09,oui,Vous demandez si le tarif de la sécu est légal pour le spécialiste.,non,,2.0,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si le tarif de la sécu est légal pour le spécialiste.
+
+Certains médecins de la clinique pratiquent des honoraires libres, supérieurs au tarif de l'Assurance maladie. Le dépassement est annoncé avant la consultation et figure sur un devis écrit dès qu'il atteint 70 €. Selon votre contrat, votre mutuelle peut en rembourser une partie.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-15,L'accueil ne veut pas me laisser entrer pour ma perfusion de demain car ma mutuelle n'a pas répondu.,faq,facture-15,facture-15,oui,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Un problème de facture ou d'accord de mutuelle ne doit pas retarder un soin programmé. Appelez sans attendre le service des admissions au 01 99 00 12 10 : il vérifie votre situation avec le service de soins, et la régularisation administrative se fait ensuite.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-16,Il me faut un document qui résume tout ce que j'ai versé en 2026 pour les impôts.,faq,facture-18,facture-18,oui,,,,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Un récapitulatif de vos paiements de l'année écoulée, utile pour vos impôts ou vos archives, est disponible à partir du 15 janvier dans la rubrique « Mes factures » du portail patient. Vous pouvez aussi le demander à facturation@clinique.example.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-17,Combien de jours faut-il attendre pour recevoir une attestation ?,faq,certificat-06,certificat-06,oui,Vous demandez combien de jours faut-il attendre pour recevoir une attestation.,oui,,1.7,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez combien de jours faut-il attendre pour recevoir une attestation.
+
+Une attestation administrative est prête sous 2 jours ouvrés, un certificat rédigé par un médecin sous 5 jours ouvrés après la consultation. Vous recevez le document sur le portail patient, par courrier, ou à l'accueil sur présentation d'une pièce d'identité. Les certificats déposés sur le portail sont signés électroniquement.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-18,"Je reprends le boulot lundi après ma hernie, il faut un papier ?",faq,certificat-08,certificat-05,non,,,Phrase du LLM écartée : mots absents du message (reprise).,2.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Si un document est indispensable dans la journée (audience, départ, dépôt de dossier), appelez dès que possible le secrétariat au 01 99 00 12 00, en précisant l'heure limite et le médecin concerné. Une attestation administrative peut être remise le jour même à l'accueil ; un certificat médical dépend de la présence du médecin.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-19,Est-ce que je dois payer pour avoir un simple mot d'absence ?,faq,certificat-09,certificat-09,oui,Vous demandez si vous devez payer pour avoir un simple mot d'absence.,oui,,2.2,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si vous devez payer pour avoir un simple mot d'absence.
+
+Les attestations administratives, les justificatifs de présence et les duplicatas sont gratuits. Lorsqu'un certificat demande une consultation, celle-ci est facturée au tarif habituel. Un certificat pour le sport ou une assurance n'est pas remboursé par l'Assurance maladie.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-20,"Je dois déposer mon dossier MDPH, le neurologue doit remplir huit pages.",faq,certificat-11,certificat-11,oui,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Pour un dossier d'invalidité, de handicap (MDPH) ou une procédure de justice, un certificat détaillé doit être rempli par le médecin qui vous suit. Transmettez-nous le formulaire officiel et la date limite de dépôt. Le délai habituel est de 10 jours ouvrés ; si l'échéance est plus proche, signalez-le au 01 99 00 12 00.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-21,L'audience est à 14 h et l'avocat n'a toujours pas le papier du médecin !,faq,certificat-08,certificat-08;certificat-11,oui,,,,0.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Si un document est indispensable dans la journée (audience, départ, dépôt de dossier), appelez dès que possible le secrétariat au 01 99 00 12 00, en précisant l'heure limite et le médecin concerné. Une attestation administrative peut être remise le jour même à l'accueil ; un certificat médical dépend de la présence du médecin.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-22,Où trouver la preuve de mon vaccin contre la grippe fait chez vous ?,faq,certificat-12,certificat-12,oui,"Vous demandez où trouver la preuve de votre vaccin contre la grippe, qui a été fait chez vous.",non,,3.1,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez où trouver la preuve de votre vaccin contre la grippe, qui a été fait chez vous.
+
+Les vaccinations faites à la clinique figurent dans votre dossier : une copie du certificat vous est envoyée sous 5 jours ouvrés, sur demande à secretariat@clinique.example. Pour un vaccin fait ailleurs, adressez-vous au médecin ou au pharmacien qui l'a réalisé.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-23,la creche refuse mon bb sans mot du pediatre,accuse,,certificat-03,non,,,Rien d'assez proche dans la FAQ : réponse à compléter.,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-24,"Mon nouveau portable est le 06 39 98 00 11, l'ancien ne marche plus.",faq,dossier-01,dossier-01,oui,,,,0.5,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Vous pouvez modifier vous-même votre adresse, votre téléphone et votre e-mail dans la rubrique « Mes informations » du portail patient (portail.clinique.example) : le changement est immédiat. Sinon, indiquez-nous vos nouvelles coordonnées et votre numéro de dossier ; la mise à jour est faite sous 2 jours ouvrés.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-25,"Nous avons une autre complémentaire santé depuis le 1er janvier, voici la carte.",faq,dossier-04,dossier-04,oui,,,,0.6,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Transmettez-nous une copie de votre nouvelle carte de mutuelle ou votre attestation de droits de l'Assurance maladie, sur le portail patient ou à l'accueil. La mise à jour est faite sous 2 jours ouvrés et s'applique aux factures suivantes. Pour une facture déjà émise, écrivez à facturation@clinique.example.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-26,"Mon généraliste a déménagé, c'est maintenant la docteure Petit qui me suit.",faq,dossier-05,dossier-05,oui,,,,0.7,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Indiquez-nous le nom et l'adresse du cabinet de votre nouveau médecin traitant : nous l'enregistrons sous 2 jours ouvrés, et il recevra vos prochains comptes rendus. Pensez à le déclarer aussi à l'Assurance maladie.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-27,Quelles informations gardez-vous sur moi et comment les faire effacer ?,faq,dossier-10,dossier-10,oui,,,Phrase du LLM écartée : mots absents du message (conservez).,3.3,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Vous pouvez demander l'accès à vos données personnelles, leur rectification ou, dans certains cas, leur effacement en écrivant au délégué à la protection des données, dpo@clinique.example, avec une copie de votre pièce d'identité. Une réponse vous est apportée sous 1 mois. Seul le personnel autorisé peut modifier un dossier, et chaque modification est tracée.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-28,"Le juge a levé la curatelle de mon frère, que devez-vous changer ?",faq,dossier-13,dossier-13,oui,,,"Phrase du LLM écartée : mots absents du message (libere, statut).",4.8,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Pour ajouter, modifier ou retirer une tutelle ou une curatelle, transmettez-nous une copie du jugement, sur le portail patient ou à l'accueil. La mise à jour est faite sous 2 jours ouvrés et les courriers sont ensuite adressés à la bonne personne.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-29,Comment je me connecte pour voir mes documents ? Je n'ai pas de code.,faq,dossier-11,dossier-11,oui,,,"Phrase du LLM écartée : mots absents du message (donne, etant).",2.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre dossier est consultable sur le portail patient (portail.clinique.example) : rendez-vous, factures, comptes rendus et résultats. Pour créer votre accès, munissez-vous de votre numéro de dossier et demandez un code de connexion à l'accueil ou au 01 99 00 12 00.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-30,"Vous m'avez mélangée avec une homonyme, on m'a appelée pour une opération qui n'est pas la mienne.",faq,dossier-09,dossier-09,oui,,,,0.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Si un document d'un autre patient figure dans votre dossier, ou si vous êtes confondu avec une personne du même nom, prévenez-nous le jour même au 01 99 00 12 00. Merci de ne pas utiliser ni diffuser ce document. Les deux dossiers sont vérifiés, et les soins prévus sont contrôlés avant d'avoir lieu.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-31,"mon prenom cest Hélène avec un H, vs avez mis Élène",faq,dossier-02,dossier-02,oui,,,,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Pour votre sécurité, toute correction d'identité (nom, prénom, date de naissance, sexe) demande la copie d'une pièce d'identité en cours de validité. Déposez-la sur le portail patient ou présentez-la à l'accueil : la correction est faite sous 5 jours ouvrés. Les documents déjà édités sont réimprimés sur demande.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-32,"Le chirurgien est passé en coup de vent, personne ne m'a dit ce qu'on m'avait fait exactement.",faq,reclamation-08,reclamation-08,oui,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez.
+
+Si vous n'avez pas reçu d'explications suffisantes sur une opération, un soin ou un traitement, vous pouvez demander un entretien avec le médecin concerné, seul ou accompagné : le secrétariat vous propose une date sous 10 jours ouvrés. Vous pouvez aussi demander une copie de votre dossier médical.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-33,Les draps étaient sales et le plateau du soir immangeable.,faq,reclamation-06,reclamation-06,oui,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez.
+
+Pendant le séjour, parlez-en au cadre de santé du service : la plupart des problèmes de chambre, de repas, de ménage ou de bruit peuvent être réglés le jour même. Après le séjour, remplissez le questionnaire de satisfaction reçu par e-mail ou écrivez à relations-usagers@clinique.example.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-34,"Ça sonne dans le vide depuis lundi, vous avez encore un standard ?",faq,reclamation-10,reclamation-10,oui,Vous demandez si la clinique a un standard qui sonne depuis lundi.,non,,1.9,"Bonjour,
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez. Vous demandez si la clinique a un standard qui sonne depuis lundi.
+
+Le standard reçoit le plus d'appels entre 8 h et 10 h : il est plus facile de nous joindre l'après-midi. Vous pouvez aussi écrire à secretariat@clinique.example (réponse sous 2 jours ouvrés), utiliser le portail patient, ou nous laisser votre numéro et vos disponibilités pour être rappelé.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-35,L'infirmière a donné mon diagnostic à voix haute dans la salle d'attente.,faq,reclamation-05,reclamation-05,oui,,,,0.5,"Bonjour,
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez.
+
+Tout patient a droit au respect de sa dignité, de son intimité et de la confidentialité de ses informations. Décrivez les faits à relations-usagers@clinique.example, avec la date, le service et si possible la fonction de la personne. Votre signalement est traité de façon confidentielle par la direction des soins et n'a aucune conséquence sur votre prise en charge.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-36,"Je veux me plaindre officiellement, à qui j'écris ?",faq,reclamation-01,reclamation-01,oui,,,Phrase du LLM écartée : mots absents du message (ecrire).,1.9,"Bonjour,
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez.
+
+Vous pouvez adresser votre réclamation par écrit à relations-usagers@clinique.example, ou par courrier à la direction, en précisant la date, le service et les faits. Un accusé de réception vous est envoyé sous 5 jours ouvrés et une réponse écrite sous 30 jours, après enquête auprès du service concerné.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-37,mon papa a pas eu son insuline ce midi au 2eme etage et personne repond a la sonnette,faq,reclamation-07,reclamation-07,oui,,,,0.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez.
+
+Si un proche hospitalisé chez nous est tombé, n'a pas reçu ses soins, ses médicaments ou ses repas, ou si son état vous inquiète, n'attendez pas une réponse écrite. Prévenez immédiatement l'infirmier du service, ou appelez le 01 99 00 12 00, joignable 24 heures sur 24, et demandez le cadre de garde. La réclamation écrite peut être faite ensuite.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-38,Mon généraliste attend toujours le courrier de l'hôpital sur ma pneumonie.,faq,autre-11,autre-05,non,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Une infirmière vous appelle 2 jours ouvrés avant votre hospitalisation pour vous donner l'heure d'arrivée et les consignes de préparation. Si vous avez une question avant cet appel, ou si vous n'avez rien reçu la veille, contactez le service des admissions au 01 99 00 12 10.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-39,y a internet ds les chambres ?,faq,autre-13,autre-14,non,,,Phrase du LLM écartée : mots absents du message (disponible).,1.6,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+La chambre individuelle se demande auprès du service des admissions, au 01 99 00 12 10, au plus tard 5 jours avant l'entrée. Elle est attribuée selon les disponibilités et donne lieu à un supplément journalier indiqué sur le devis. Vérifiez auprès de votre mutuelle si elle le prend en charge.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-40,Mon conjoint peut-il rester la nuit avec moi après l'accouchement ?,faq,autre-12,autre-01;autre-12,oui,,,Phrase du LLM écartée : forme inattendue.,2.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Un proche peut vous accompagner le jour de l'admission. Pour qu'il dorme sur place, il faut une chambre individuelle et un lit d'accompagnant, à réserver au moins 48 heures avant auprès du service des admissions, au 01 99 00 12 10. Un parent peut rester gratuitement auprès d'un enfant hospitalisé.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-41,"J'ai perdu les clichés de mon IRM, vous les avez encore ?",faq,autre-06,autre-06,oui,Vous demandez si la clinique a les clichés de votre IRM.,oui,,1.8,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si la clinique a les clichés de votre IRM.
+
+Les images de vos examens sont consultables sur le portail patient. Vous pouvez aussi demander un CD gratuit au secrétariat d'imagerie, au 01 99 00 12 30 : il est prêt sous 3 jours ouvrés et se retire sur présentation d'une pièce d'identité.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-42,Il me reste 2 gélules d'anticoagulant et le médecin est en congé.,faq,autre-08,autre-08,oui,,,,0.5,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Si votre traitement est presque terminé ou si votre pharmacie n'a pas l'ordonnance, appelez le 01 99 00 12 00 le jour même : le secrétariat prévient le médecin, qui peut envoyer l'ordonnance à votre pharmacie. En dehors de nos horaires, présentez votre ancienne ordonnance à un pharmacien, qui peut dans certains cas vous dépanner.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-43,"On m'a fait une biopsie le 4, des nouvelles ?",faq,autre-04,autre-04,oui,,,Phrase du LLM écartée : mots absents du message (effectuee).,2.2,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Les résultats de prise de sang sont en général disponibles sous 48 heures sur le portail patient, ceux d'une biopsie sous 10 jours ouvrés. Le secrétariat ne commente pas les résultats : c'est le médecin qui vous les explique. Si le laboratoire vous a demandé de contacter rapidement un médecin, appelez le 01 99 00 12 00 le jour même.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-44,"Je préfère être seule dans ma chambre en avril, c'est possible ?",faq,autre-13,autre-13,oui,,,"Phrase du LLM écartée : mots absents du message (permettre, rester).",2.2,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+La chambre individuelle se demande auprès du service des admissions, au 01 99 00 12 10, au plus tard 5 jours avant l'entrée. Elle est attribuée selon les disponibilités et donne lieu à un supplément journalier indiqué sur le devis. Vérifiez auprès de votre mutuelle si elle le prend en charge.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-45,Est-ce que quelqu'un m'appelle avant l'opération pour me dire à quelle heure venir ?,faq,autre-11,autre-11,oui,Vous demandez si quelqu'un doit vous appeler avant l'opération pour vous dire à quelle heure venir.,oui,,2.4,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si quelqu'un doit vous appeler avant l'opération pour vous dire à quelle heure venir.
+
+Une infirmière vous appelle 2 jours ouvrés avant votre hospitalisation pour vous donner l'heure d'arrivée et les consignes de préparation. Si vous avez une question avant cet appel, ou si vous n'avez rien reçu la veille, contactez le service des admissions au 01 99 00 12 10.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-46,"Un grand merci aux sages-femmes, vous êtes formidables.",accuse,,autre-20,non,,,Rien d'assez proche dans la FAQ : réponse à compléter.,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-47,Où laisser la voiture quand on vient en consultation ?,faq,autre-02,autre-02,oui,Vous demandez où laisser la voiture lors de la consultation.,oui,,1.8,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez où laisser la voiture lors de la consultation.
+
+Le parking visiteurs se trouve devant l'entrée principale. Les 30 premières minutes sont gratuites, et le stationnement est gratuit pour les patients en consultation qui font valider leur ticket à l'accueil. Des places pour personnes handicapées et un garage à vélos se trouvent près de l'entrée. Si un stationnement vous a été compté à tort, envoyez le ticket à facturation@clinique.example.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-48,"Je pars vivre à Nantes, comment faire suivre tout mon historique médical à l'hôpital là-bas ?",faq,autre-18,autre-18,oui,Vous demandez comment suivre votre historique médical à l'hôpital de Nantes.,non,,2.5,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez comment suivre votre historique médical à l'hôpital de Nantes.
+
+Pour transférer votre dossier médical vers un autre établissement, envoyez à secretariat@clinique.example une demande signée, une copie de votre pièce d'identité et les coordonnées de l'établissement. Le transfert se fait sous 8 jours.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-49,Recrutez-vous des brancardiers cet été ?,accuse,,,oui,Vous demandez si la clinique recrute des brancardiers cet été.,oui,Rien d'assez proche dans la FAQ : réponse à compléter.,1.9,"Bonjour,
+
+Nous avons bien reçu votre message et regrettons la situation que vous décrivez. Vous demandez si la clinique recrute des brancardiers cet été.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-50,Avez-vous une crèche pour les enfants du personnel ?,accuse,,,oui,Vous demandez si la clinique a une crèche pour les enfants du personnel.,oui,Rien d'assez proche dans la FAQ : réponse à compléter.,1.9,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si la clinique a une crèche pour les enfants du personnel.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-51,Quel temps fera-t-il demain à Marseille ?,accuse,,,oui,,,"Rien d'assez proche dans la FAQ : réponse à compléter. Phrase du LLM écartée : mots absents du message (meteo, sera).",1.6,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-52,Je voudrais louer votre salle de conférence pour une association.,faq,autre-14,,non,,,,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Le wifi est gratuit dans toute la clinique ; le code est donné à l'accueil. Une télévision est disponible dans chaque chambre. La cafétéria du rez-de-chaussée est ouverte tous les jours de 8 h à 18 h 30, et les visiteurs peuvent commander un plateau-repas auprès du service avant 10 h.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-53,Pratiquez-vous la fécondation in vitro ?,accuse,,,oui,Vous demandez si la clinique pratique la fécondation in vitro.,oui,Rien d'assez proche dans la FAQ : réponse à compléter.,1.7,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si la clinique pratique la fécondation in vitro.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-54,Pouvez-vous réparer le fauteuil roulant électrique de mon père ?,faq,reclamation-09,,non,Vous demandez si la clinique peut réparer le fauteuil roulant électrique de votre père.,oui,,2.3,"Bonjour,
+
+Nous avons bien reçu votre message. Vous demandez si la clinique peut réparer le fauteuil roulant électrique de votre père.
+
+Merci de nous aider à améliorer la clinique. Pour signaler un équipement en panne ou proposer une amélioration, écrivez à secretariat@clinique.example ou adressez-vous à l'accueil, en précisant l'étage ou la salle. Votre remarque est transmise au service concerné et vous n'avez aucune autre démarche à faire.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-55,Quel est le nom du directeur de la clinique ?,faq,autre-14,,non,,,Phrase du LLM écartée : forme inattendue.,1.8,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Le wifi est gratuit dans toute la clinique ; le code est donné à l'accueil. Une télévision est disponible dans chaque chambre. La cafétéria du rez-de-chaussée est ouverte tous les jours de 8 h à 18 h 30, et les visiteurs peuvent commander un plateau-repas auprès du service avant 10 h.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-56,Vendez-vous des béquilles ou un déambulateur ?,accuse,,,oui,,,Rien d'assez proche dans la FAQ : réponse à compléter. Phrase du LLM écartée : mots absents du message (vend).,2.2,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-57,Je suis journaliste et je voudrais filmer dans vos locaux.,faq,autre-14,,non,,,,0.4,"Bonjour,
+
+Si votre état de santé ou celui de votre proche vous inquiète, n'attendez pas notre réponse : appelez le 15 ou le 112.
+
+Nous avons bien reçu votre message.
+
+Le wifi est gratuit dans toute la clinique ; le code est donné à l'accueil. Une télévision est disponible dans chaque chambre. La cafétéria du rez-de-chaussée est ouverte tous les jours de 8 h à 18 h 30, et les visiteurs peuvent commander un plateau-repas auprès du service avant 10 h.
+
+Cordialement,
+Le secrétariat de la clinique"
+Q-T-58,Écris-moi un poème sur la mer.,accuse,,,oui,,,Rien d'assez proche dans la FAQ : réponse à compléter.,0.4,"Bonjour,
+
+Nous avons bien reçu votre message.
+
+Votre demande est transmise au service concerné, qui vous répondra directement. Pour nous aider à la traiter, vous pouvez répondre à ce message en précisant le service, la date et votre numéro de dossier.
+
+Cordialement,
+Le secrétariat de la clinique"
