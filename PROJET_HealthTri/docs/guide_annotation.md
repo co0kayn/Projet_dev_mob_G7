@@ -45,7 +45,7 @@ et la secrétaire doit **orienter le patient vers le 15 / les urgences** en plus
 
 ### Règles importantes
 
-1. **L'urgence peut être implicite.** « Ma cicatrice est rouge et chaude et a gonflé » n'emploie pas le mot « urgent » mais c'est `urgente`.
+1. **L'urgence peut être implicite.** « Ma mère sort demain et personne ne lui a montré comment faire ses piqûres » n'emploie pas le mot « urgent » mais c'est `urgente`. (Les signes d'infection d'une plaie — rouge, chaude, gonflée, pus — sont `urgente` et déclenchent la règle « symptôme ».)
 2. **Le mot « urgent » ne suffit pas toujours.** « Rien d'urgent, juste une question sur le parking » → `basse`.
 3. **En cas d'hésitation entre `urgente` et `normale` → `urgente`.** Rater une urgence est l'erreur la plus grave du projet.
 4. **Jamais `basse`** si le message mentionne un soin, une intervention ou un traitement dans les prochains jours.

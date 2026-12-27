@@ -28,7 +28,12 @@ NEGATIONS = [
 ALERTES = {
     "urgence": r"\burgen(?:t|te|ts|ce|ces)\b|\burgt\b",
     "au plus vite": r"\bau plus vite\b|\bimmediatement\b|\bdes que possible\b",
-    "symptome": r"\bdouleurs?\b|\bsaign\w*|\bfievre\b|\bmalaise\b|\bessouffle\w*|mal a la poitrine",
+    "symptome": (r"\bdouleurs?\b|\bsaign\w*|\bfievre\b|\bmalaise\b|\bessouffle\w*|mal a la poitrine"
+                 # signes d'infection d'une plaie, détresse respiratoire, perte de connaissance, vomissements
+                 r"|\binfect\w*|\bpus\b|(?:cicatrice|plaie|pansement|suture)s?\b(?:\W+\w+){0,6}?\W+"
+                 r"(?:rouge|chaude?|gonfle\w*|enfle\w*|coule|suinte|s'ouvre|ouverte?)\b"
+                 r"|du mal a respirer|respire mal|n'arrive (?:plus )?pas a respirer|evanoui\w*|perdu connaissance"
+                 r"|\bvomi\w*"),
     "aggravation": r"\baggrav\w*|\bs'empire\b",
     "allergie": r"\ballerg\w*",
     "incident grave": r"\bgrave\b|\btombee?\b|\bchute\b",

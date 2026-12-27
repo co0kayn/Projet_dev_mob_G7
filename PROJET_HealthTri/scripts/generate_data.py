@@ -11,6 +11,8 @@ indépendamment du sujet. 25 % de chaque liste de phrases est réservée à la v
 (colonne `split`) : la validation ne contient que des formulations jamais vues à l'entraînement.
 
 v1 (91 gabarits fixes) généralisait mal : F1 macro ~48 % en validation croisée groupée.
+v3 : formulations du quotidien (« papier du médecin », « note », « sécu »…), mots de temps (hier, ce soir…)
+hors urgence, signes d'infection passés en règle d'alerte, règle 4 appliquée aux étiquettes.
 """
 import argparse
 import random
@@ -23,7 +25,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from healthtri.rules import urgency_rules  # noqa: E402
+from healthtri.rules import soin_imminent, urgency_rules  # noqa: E402
 from healthtri.schema import CATEGORIES  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -60,6 +62,18 @@ COEURS = {
             "Pourrais-je avoir un créneau en fin de journée avec {medecin} ?",
             "Je voudrais prendre rendez-vous pour ma visite pré-opératoire avec l'anesthésiste.",
             "Le service de {service} m'a demandé de vous contacter pour fixer une date de consultation.",
+            "Je voudrais voir un cardiologue, est-ce possible chez vous ?",
+            "On m'a dit de revenir dans trois mois, comment je réserve ?",
+            "Le docteur peut-il me recevoir en visio plutôt que sur place ?",
+            "Ma convocation ne précise pas l'heure, à quelle heure dois-je venir ?",
+            "J'ai un empêchement le {date}, il faudrait trouver une autre date.",
+            "Je suis sur liste d'attente, y a-t-il eu un désistement ?",
+            "Mon généraliste m'envoie chez un dermatologue, qui dois-je appeler ?",
+            "Je ne pourrai pas être là comme prévu, on peut décaler ?",
+            "Peut-on regrouper mes deux examens le même jour ?",
+            "J'ai raté mon créneau d'hier, pouvez-vous m'en redonner un ?",
+            "Ma mère voudrait revoir le même spécialiste que l'an dernier.",
+            "Je dois rencontrer l'anesthésiste avant mon opération de juin, comment fait-on ?",
         ],
         "info": [
             "Quels sont les horaires de consultation du service de {service} ?",
@@ -71,6 +85,11 @@ COEURS = {
             "Faut-il une ordonnance pour prendre rendez-vous en {service} ?",
             "Combien de temps dure en général une consultation avec {medecin} ?",
             "Est-ce qu'on peut prendre rendez-vous par téléphone le week-end ?",
+            "Les consultations en visio existent-elles chez vous ?",
+            "Combien de temps à l'avance faut-il prévenir pour annuler ?",
+            "Peut-on choisir son médecin à la clinique ?",
+            "Y a-t-il des créneaux tard le soir pour les gens qui travaillent ?",
+            "Les rendez-vous du samedi matin sont-ils possibles ?",
         ],
         "urg_exp": [
             "Mes douleurs se sont aggravées depuis hier, j'ai besoin d'un rendez-vous au plus vite avec {medecin}.",
@@ -78,10 +97,10 @@ COEURS = {
             "Ma plaie saigne encore après l'intervention, pouvez-vous me recevoir immédiatement ?",
             "Mon père a fait un malaise ce matin, il doit voir son cardiologue en urgence.",
             "Je suis essoufflé et j'ai mal à la poitrine depuis ce matin, il me faut un rendez-vous.",
+            "Ma cicatrice est rouge et chaude et elle a gonflé depuis deux jours, je crois que ça s'infecte, je voudrais voir le chirurgien avant ce week-end.",
         ],
         "urg_imp": [
             "Depuis sa sortie, mon fils ne mange plus rien et reste couché toute la journée, pouvez-vous le faire voir par {medecin} cette semaine ?",
-            "Ma cicatrice est rouge et chaude et elle a gonflé depuis deux jours, je voudrais voir le chirurgien avant ce week-end.",
             "Mon traitement se termine après-demain et je n'ai toujours pas de date pour le contrôle obligatoire.",
             "Mon contrôle post-opératoire a été annulé et je dois absolument être revu avant vendredi.",
             "Ma mère ne reconnaît plus personne depuis hier soir, il faudrait qu'elle voie son neurologue.",
@@ -113,6 +132,18 @@ COEURS = {
             "Pouvez-vous refaire la facture au nom de mon mari ?",
             "Ma carte vitale n'a pas été prise en compte, tout le paiement est resté à ma charge.",
             "Je voudrais connaître le détail des frais de mon séjour du {date}.",
+            "Je ne peux pas tout régler d'un coup, peut-on échelonner ?",
+            "La même analyse est comptée deux fois sur ma note.",
+            "La sécu ne m'a rien remboursé pour mon séjour, pourquoi ?",
+            "Ma complémentaire santé n'accepte pas le document que vous m'avez donné.",
+            "J'ai avancé tous les frais car j'avais oublié ma carte, comment récupérer l'argent ?",
+            "Combien coûtera l'intervention de mon genou ? Je voudrais une estimation.",
+            "J'ai reçu hier un rappel alors que j'ai déjà tout réglé.",
+            "Le prélèvement d'hier soir ne correspond à rien sur mes factures.",
+            "Pourquoi dois-je payer des frais par nuit en plus ?",
+            "Le reste à charge me paraît énorme, pouvez-vous m'expliquer ?",
+            "Je voudrais la note au nom de mon entreprise.",
+            "Mon paiement par carte n'est pas passé hier sur le site.",
         ],
         "info": [
             "Acceptez-vous les paiements par chèque ?",
@@ -123,6 +154,11 @@ COEURS = {
             "Est-ce que vous pratiquez le tiers payant pour toutes les mutuelles ?",
             "Peut-on payer en ligne avec une carte étrangère ?",
             "Quel est le tarif d'une consultation en {service} ?",
+            "Combien coûte une nuit en chambre seule ?",
+            "Faut-il avancer les frais pour une consultation ?",
+            "Envoyez-vous les factures par mail ?",
+            "Peut-on payer en trois fois sans frais ?",
+            "Les dépassements d'honoraires sont-ils affichés quelque part ?",
             "Pour information, je réglerai la facture le mois prochain comme convenu.",
         ],
         "urg_exp": [
@@ -164,6 +200,19 @@ COEURS = {
             "Pouvez-vous m'envoyer un justificatif de mon passage aux consultations du {date} ?",
             "La fédération sportive réclame un certificat signé par {medecin}.",
             "J'ai perdu mon certificat de sortie, pouvez-vous m'en envoyer un duplicata ?",
+            "Mon employeur me demande un justificatif pour les jours où j'étais hospitalisé.",
+            "Il me faut un papier signé par le médecin pour que mon fils reprenne le basket.",
+            "Pouvez-vous me faire un document prouvant que j'ai accompagné ma mère à sa consultation du {date} ?",
+            "La CPAM me réclame une preuve de mon séjour du {date}.",
+            "Mon école veut un justificatif d'absence pour la journée du {date}.",
+            "La mutuelle demande un document signé par {medecin} pour clore mon dossier.",
+            "Le questionnaire médical de mon assurance emprunteur doit être rempli par le chirurgien.",
+            "Le club de natation exige un avis du médecin avant l'inscription de ma fille.",
+            "La maison de retraite veut un bilan signé par le médecin pour le dossier d'entrée de mon père.",
+            "Pouvez-vous me redonner le papier de sortie que j'ai égaré ?",
+            "Le nom est mal orthographié sur le justificatif que j'ai reçu, pouvez-vous le refaire ?",
+            "Mon patron veut une preuve écrite de la clinique pour mon absence d'hier.",
+            "Il me faudrait un document pour l'administration avec mes dates d'hospitalisation.",
         ],
         "info": [
             "Est-ce que la clinique délivre des certificats pour le sport en début de saison ?",
@@ -175,6 +224,11 @@ COEURS = {
             "Les certificats peuvent-ils être signés électroniquement ?",
             "Un certificat datant de l'an dernier est-il encore valable pour le sport ?",
             "Faut-il fournir une pièce d'identité pour retirer un certificat ?",
+            "Combien de temps faut-il pour obtenir un justificatif d'hospitalisation ?",
+            "Un papier du médecin pour le sport, c'est remboursé ?",
+            "Peut-on récupérer un justificatif de présence directement à l'accueil ?",
+            "Le document pour l'employeur mentionne-t-il la maladie ?",
+            "Faut-il revoir le médecin pour un simple papier de reprise ?",
         ],
         "urg_exp": [
             "J'ai besoin du certificat pour mon arrêt de travail avant demain matin sinon je perds mes indemnités, c'est urgent.",
@@ -215,6 +269,18 @@ COEURS = {
             "Je ne suis plus sous tutelle, merci de mettre à jour mes informations.",
             "Mon médecin traitant a pris sa retraite, merci d'enregistrer le nouveau.",
             "Les informations de contact de mon dossier sont obsolètes.",
+            "Nous avons déménagé, notre nouvelle adresse est 8 rue des Acacias.",
+            "Je ne veux plus que mes parents soient prévenus, mettez mon conjoint à la place.",
+            "Mon nom de naissance n'apparaît pas, seulement celui de mon mari.",
+            "Sur mon bracelet, le prénom n'est pas le bon.",
+            "Le portail affiche les résultats de quelqu'un d'autre dans mon espace.",
+            "Il est écrit que je suis fumeur, c'est faux.",
+            "Mon téléphone a changé hier, notez le nouveau numéro.",
+            "Mes étiquettes portent une mauvaise date de naissance.",
+            "Ma fille a changé de nom de famille, il faut le mettre à jour.",
+            "Je ne suis plus marié, retirez le nom de mon ex-femme.",
+            "Le nom de mon généraliste est faux sur les courriers.",
+            "Hier soir on m'a appelée par un autre prénom, mes informations sont-elles justes ?",
         ],
         "info": [
             "Je voudrais savoir comment consulter mon dossier patient en ligne.",
@@ -226,6 +292,10 @@ COEURS = {
             "Sous quel délai les modifications de dossier sont-elles prises en compte ?",
             "Peut-on changer soi-même son adresse sur le portail patient ?",
             "Je déménagerai l'été prochain, je vous enverrai ma nouvelle adresse à ce moment-là.",
+            "Comment vérifier les informations que vous avez sur moi ?",
+            "Puis-je demander une copie de toutes mes données personnelles ?",
+            "Qui dois-je contacter pour changer la personne à prévenir ?",
+            "Faut-il une pièce d'identité pour changer d'adresse ?",
         ],
         "urg_exp": [
             "Mon dossier indique que je n'ai aucune allergie alors que je suis allergique à la pénicilline, et je suis opéré demain.",
@@ -266,6 +336,16 @@ COEURS = {
             "Le chirurgien est arrivé avec quatre heures de retard sans s'excuser.",
             "Je souhaite porter réclamation contre le service des admissions.",
             "On a jeté mes affaires sans me demander mon avis lors de ma sortie.",
+            "J'ai écrit à la direction il y a deux mois et toujours rien.",
+            "Le téléphone de mon père a disparu de sa chambre.",
+            "Deux heures debout dans la salle d'attente, personne ne nous a informés du retard.",
+            "Un agent d'accueil m'a répondu de façon très sèche hier.",
+            "On nous a renvoyés d'un service à l'autre toute la matinée.",
+            "Le standard raccroche à chaque fois que j'appelle.",
+            "Ma chambre était sale à mon arrivée hier.",
+            "Les explications du chirurgien étaient incompréhensibles et personne n'a pris le temps.",
+            "Mes rendez-vous sont déplacés sans arrêt, j'en ai assez.",
+            "Je n'accepte pas la façon dont on a parlé à mon fils hier soir.",
         ],
         "info": [
             "Petite remarque : le parking est mal indiqué, ce serait bien d'ajouter des panneaux.",
@@ -277,6 +357,9 @@ COEURS = {
             "Les toilettes du deuxième étage ne ferment pas à clé, pour votre information.",
             "Ce serait bien d'avoir plus de places pour les vélos devant l'entrée.",
             "Je trouve que la signalétique des ascenseurs pourrait être améliorée.",
+            "Les distributeurs du hall sont toujours vides, pour info.",
+            "Ce serait bien d'avoir un point d'eau dans la salle d'attente.",
+            "L'escalier de service est encombré, je le signale.",
         ],
         "urg_exp": [
             "Je veux signaler un incident grave : ma mère est tombée de son lit cette nuit et personne n'est venu.",
@@ -317,6 +400,17 @@ COEURS = {
             "Pouvez-vous renouveler la prescription de mes séances de kiné ?",
             "Je voudrais savoir quand les résultats de ma prise de sang seront disponibles.",
             "Pouvez-vous transmettre ma lettre de liaison au centre de rééducation ?",
+            "Où récupérer les clichés de ma radio ?",
+            "Je souhaite envoyer ma candidature pour un poste d'aide-soignante.",
+            "Proposez-vous des stages pour les étudiants infirmiers ?",
+            "Il me faut une nouvelle ordonnance pour mes comprimés, il m'en reste peu.",
+            "J'ai laissé mes lunettes dans la salle d'attente hier.",
+            "Qui peut m'aider à trouver une infirmière à domicile après ma sortie ?",
+            "Pouvez-vous envoyer mes résultats au laboratoire de ma ville ?",
+            "Je voudrais parler à quelqu'un du service social.",
+            "Faut-il apporter mes médicaments pour mon séjour ?",
+            "Peut-on faire livrer des fleurs à une patiente ?",
+            "Je cherche le numéro du service de radiologie.",
         ],
         "info": [
             "Avez-vous un service de restauration pour les visiteurs ?",
@@ -328,6 +422,12 @@ COEURS = {
             "Y a-t-il une cafétéria dans la clinique ?",
             "Les animaux sont-ils acceptés lors des visites ?",
             "Bravo au service de {service} pour sa gentillesse.",
+            "La boutique de l'entrée vend-elle des journaux ?",
+            "Peut-on rendre visite à un proche après 20 h ?",
+            "Avez-vous un service d'interprète pour les patients étrangers ?",
+            "Les enfants peuvent-ils rendre visite aux patients ?",
+            "Est-ce que la clinique recrute en ce moment ?",
+            "Quel bus faut-il prendre pour venir à la clinique ?",
         ],
         "urg_exp": [
             "Je n'ai plus de médicaments pour mon traitement cardiaque depuis hier et il me faut une ordonnance, c'est urgent.",
@@ -389,6 +489,8 @@ INDICES = {
         "Ce n'est pas du tout urgent.",
         "Rien de pressé de mon côté.",
         "Ça peut attendre la rentrée.",
+        "J'y ai pensé hier soir, mais rien ne presse.",
+        "Je vous en reparlerai à mon prochain passage.",
     ],
     "normale": [
         "Merci de me répondre cette semaine si possible.",
@@ -399,6 +501,9 @@ INDICES = {
         "J'attends votre retour.",
         "Merci de faire le nécessaire.",
         "Je reste disponible par téléphone.",
+        "Je vous ai appelé hier sans réponse.",
+        "Je vous écris ce soir pour ne pas oublier.",
+        "J'ai vu ce problème hier en relisant mes papiers.",
     ],
 }
 
@@ -413,6 +518,9 @@ CONTEXTES = [
     "Je me permets de vous relancer.",
     "Je vous contacte au sujet de mon dernier passage à la clinique.",
     "J'ai essayé de vous joindre ce matin sans succès.",
+    "J'ai reçu votre courrier hier.",
+    "Je suis passé à l'accueil hier soir mais c'était fermé.",
+    "J'ai vu votre message ce soir en rentrant.",
 ]
 PHRASES_DOSSIER = ["Mon numéro de dossier est {dossier}.", "Dossier : {dossier}.", "(réf. dossier {dossier})", "N° patient {dossier}."]
 FERMETURES = ["Merci d'avance.", "Cordialement,", "Bien à vous,", "Merci de votre retour.", "Dans l'attente de votre réponse,", "Merci beaucoup."]
@@ -564,10 +672,13 @@ def build_request(cat: str, prio_key: str, split: str, splits: dict, rng: random
     elif style == "sms":
         text = to_sms(text, rng)
 
+    priority = "urgente" if prio_key.startswith("urg") else prio_key
+    if priority == "basse" and soin_imminent(text):   # règle 4 du guide : jamais « basse » si un soin est proche
+        priority = "normale"
     return {
         "text": text,
         "category": cat,
-        "priority": "urgente" if prio_key.startswith("urg") else prio_key,
+        "priority": priority,
         "urgence_implicite": prio_key == "urg_imp",
         "split": split,
         "coeur_id": c["coeur_id"],
