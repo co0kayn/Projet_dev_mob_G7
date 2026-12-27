@@ -36,7 +36,7 @@ Les consignes de préparation dépendent de l'examen et figurent sur votre convo
 Une infirmière vous appelle 2 jours ouvrés avant votre hospitalisation pour vous donner l'heure d'arrivée et les consignes de préparation. Si vous avez une question avant cet appel, ou si vous n'avez rien reçu la veille, contactez le service des admissions au 01 99 00 12 10.
 
 ## autre-12 · Accompagnant et nuit sur place
-Un proche peut vous accompagner le jour de l'admission. Pour qu'il dorme sur place, il faut une chambre individuelle et un lit d'accompagnant, à réserver au moins 48 heures avant auprès du service des admissions, au 01 99 00 12 10. Un parent peut rester gratuitement auprès d'un enfant hospitalisé.
+Un proche peut vous accompagner le jour de l'admission. Pour qu'il dorme sur place, il faut une chambre individuelle, à demander au plus tard 5 jours avant l'entrée, et un lit d'accompagnant, à réserver au moins 48 heures avant, auprès du service des admissions, au 01 99 00 12 10. Un parent peut rester gratuitement auprès d'un enfant hospitalisé.
 
 ## autre-13 · Demander une chambre individuelle
 La chambre individuelle se demande auprès du service des admissions, au 01 99 00 12 10, au plus tard 5 jours avant l'entrée. Elle est attribuée selon les disponibilités et donne lieu à un supplément journalier indiqué sur le devis. Vérifiez auprès de votre mutuelle si elle le prend en charge.

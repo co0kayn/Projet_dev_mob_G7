@@ -36,7 +36,7 @@ Tout tourne sur la machine (scikit-learn, Ollama) : aucun message ne part vers u
 | Jeu | Source | Volume |
 |---|---|---|
 | Demandes synthétiques | Générateur compositionnel (phrase cœur + indice de priorité + habillage + fautes / style SMS) | 2 000 (1 600 entraînement, 400 validation sur des phrases jamais vues) |
-| FAQ fictive | Rédigée par le groupe avec l'aide de Claude | 87 entrées, ~5 000 mots |
+| FAQ fictive | Rédigée par le groupe avec l'aide de Claude, relue par Claude (3 corrections) 🔲 *et par le groupe* | 87 entrées, ~5 000 mots |
 | Messages réalistes (Partie 3) | Rédigés avec l'aide de Claude | 108 (50 réglage, 58 test) |
 | **Jeu de test humain** | 75 demandes écrites à la main par chaque membre | 🔲 300 (dont 🔲 urgentes, 🔲 implicites) |
 | Démonstration | Messages fictifs | 14 |
@@ -87,8 +87,9 @@ Tout tourne sur la machine (scikit-learn, Ollama) : aucun message ne part vers u
 - Essais de rédaction libre par un LLM local : 3 réponses fausses sur 5, dont un conseil médical inventé → le LLM choisit,
   il ne rédige pas.
 - Symptômes : alerte « orienter vers le 15 » et aucun texte administratif ; question sur un traitement : renvoyée au médecin.
-- 🔲 *Évaluation humaine (colonnes `juste`, `fidele`, `utilisable` de `reports/brouillons_test.csv`) : % de brouillons
-  utilisables tels quels.*
+- Relecture des 58 brouillons (notée par Claude, 🔲 *échantillon à vérifier par le groupe*) : 93 % justes, 100 % fidèles
+  à la FAQ, **71 % utilisables tels quels**. 12 brouillons justes sont inutilisables uniquement à cause du message
+  « appelez le 15 » ajouté sur une fausse alerte urgente : le point faible est la précision « urgente » du classifieur.
 
 ### 4.4 Extraction (validation synthétique)
 

@@ -72,10 +72,12 @@ ni ajouter des phrases au générateur en regardant les erreurs du test. Si on a
 
 ### 2.4 Partie 3 : relectures et questions du groupe
 
-- [ ] **Relire la FAQ** (`data/faq/*.md`), écrite avec l'aide de Claude. Une entrée = `## id-00 · Titre` puis son texte ;
+- [x] ~~Relire la FAQ~~ : relue par Claude le 27/12 (3 corrections, détail dans RESULTATS_RAG.md § 6).
+      [ ] Un membre du groupe la relit aussi (~20 min). Une entrée = `## id-00 · Titre` puis son texte ;
       les vecteurs sont recalculés tout seuls après une modification.
-- [ ] **Noter les brouillons** de `reports/brouillons_test.csv` : colonnes `juste`, `fidele` (tout vient de la FAQ),
-      `utilisable` (envoyable tel quel) → `oui` / `non`. C'est l'évaluation humaine prévue par le plan.
+- [x] ~~Noter les brouillons~~ : notés par Claude le 27/12 (71 % utilisables tels quels, RESULTATS_RAG.md § 3.2).
+      [ ] Un membre du groupe vérifie au moins 20 lignes de `reports/brouillons_test.csv` et corrige les notes
+      s'il n'est pas d'accord : c'est ce qui en fait une évaluation humaine.
 - [ ] **Ajouter vos propres questions** dans `data/test/rag_questions.csv` (`split` = `test`), dont des messages avec
       symptômes, des questions sur un traitement et des questions hors sujet, puis relancer
       `scripts/evaluate_rag.py` et `scripts/evaluate_drafts.py`. **Après** avoir écrit vos 75 demandes du § 2.1.
@@ -167,5 +169,5 @@ ollama pull qwen3:8b                                   # vérification des broui
 |---|---|---|
 | 23/12/2026 | Erritouni | Parties 1 et 2 : guide d'annotation, générateur v2, baseline, évaluation, entraînement, seuils, tests de biais. |
 | 24/12/2026 | Hassani (avec Claude) | Partie 3 : FAQ fictive, recherche par le sens (Ollama), brouillons avec messages de sécurité, LLM en option, évaluation, tests. |
-| 27/12/2026 | Erritouni (avec Claude) | Générateur v3 et modèle ré-entraîné (messages réalistes 54 % → 60 %), signes d'infection en règle d'alerte ; Partie 3 : vérification par `qwen3:8b` (hors FAQ 5 → 10 sur 10), questions sur un traitement, messages à deux demandes ; Partie 4 complète (extraction, pipeline, SQLite, Streamlit) ; script d'accord ; étude de conception mise à jour ; brouillon du rapport. |
+| 27/12/2026 | Erritouni (avec Claude) | Relecture de la FAQ (3 corrections) et notation des 58 brouillons de test par Claude (71 % utilisables). Générateur v3 et modèle ré-entraîné (messages réalistes 54 % → 60 %), signes d'infection en règle d'alerte ; Partie 3 : vérification par `qwen3:8b` (hors FAQ 5 → 10 sur 10), questions sur un traitement, messages à deux demandes ; Partie 4 complète (extraction, pipeline, SQLite, Streamlit) ; script d'accord ; étude de conception mise à jour ; brouillon du rapport. |
 | | | *(ajoutez une ligne à chaque étape)* |

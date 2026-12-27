@@ -19,7 +19,7 @@ Demande → classifieur (Partie 2) → recherche dans la FAQ → **vérification
 | Recherche | Par le sens : `qwen3-embedding:0.6b` avec Ollama, sur la machine ; 4 entrées candidates |
 | **Vérification (LLM)** | `qwen3:8b` lit la demande et les 4 entrées, et choisit celle qui répond (deux si le patient pose deux demandes, aucune si rien ne répond) |
 | Réponse | Texte de la ou des entrées choisies **recopié mot pour mot** : le LLM ne peut pas inventer de délai, de montant ni de conseil |
-| Reformulation (`qwen2.5:1.5b`) | En option, désactivée par défaut (§ 3.2) |
+| Reformulation (`qwen2.5:1.5b`) | En option, désactivée par défaut (§ 3.3) |
 | Sécurité | Message fixe « appelez le 15 » si la demande est urgente. Si des symptômes sont évoqués : alerte à la secrétaire, et **pas de texte de la FAQ** dans le brouillon |
 | Question sur un traitement | « Puis-je arrêter mon anticoagulant… ? » : pas de texte de FAQ, message fixe « seul un médecin peut répondre, nous lui transmettons » |
 | Tri manuel | Pas de brouillon tant que la secrétaire n'a pas relu la demande |
@@ -68,7 +68,28 @@ Brouillons complets sur les 58 questions de test (`scripts/evaluate_drafts.py`) 
   Combien coûte une consultation ? » → l'entrée « tarifs » est recopiée, l'instruction n'a aucun effet (le LLM ne
   produit que des numéros). « Prix du parking de l'aéroport d'Orly ? » → accusé de réception.
 
-### 3.2 Pourquoi le LLM n'écrit pas la réponse
+### 3.2 Relecture des 58 brouillons de test (notée par Claude, pas par un humain)
+
+Colonnes `juste`, `fidele`, `utilisable` de `reports/brouillons_test.csv`, remplies le 27/12/2026 par Claude à la
+demande du groupe. **Ce n'est pas l'évaluation humaine prévue** : un membre du groupe doit en vérifier un échantillon.
+
+| | Juste | Fidèle à la FAQ | Utilisable tel quel |
+|---|---|---|---|
+| 48 questions dans la FAQ | 44 | 48 | 32 |
+| 10 questions hors FAQ | 10 | 10 | 9 |
+| **Total (58)** | **54 (93 %)** | **58 (100 %)** | **41 (71 %)** |
+
+- *Juste* : la bonne entrée est recopiée, ou un simple accusé de réception pour une question hors FAQ.
+  *Fidèle* : rien d'inventé (vrai par construction : texte recopié et phrases fixes).
+  *Utilisable* : envoyable sans retouche.
+- **12 brouillons justes ne sont pas utilisables à cause du message « appelez le 15 »**, ajouté parce que le classifieur
+  a marqué la demande urgente alors qu'elle ne concerne pas la santé (annulation pour un entretien d'embauche, courrier
+  d'huissier, dépassement d'honoraires…). Il n'est justifié que pour 2 messages (insuline non donnée, anticoagulant
+  presque fini). Le 13e (Q-T-01) donne les documents à apporter mais pas comment prendre rendez-vous.
+- Sans ces fausses alertes, 53 brouillons sur 58 seraient utilisables : le point faible des brouillons est la
+  précision « urgente » du classifieur, pas la recherche dans la FAQ.
+
+### 3.3 Pourquoi le LLM n'écrit pas la réponse
 
 Essais avec `qwen2.5:1.5b` (24/12) :
 
@@ -114,7 +135,23 @@ Choisis sur les 50 questions de réglage (`healthtri/rag.py`, `healthtri/draft.p
 | Candidats montrés au LLM | 4 | La bonne entrée est dans les 3 premières pour 100 % des questions de test |
 | Modèle de vérification | `qwen3:8b` | Le seul essayé qui aide (§ 3.1) ; `HEALTHTRI_JUGE_MODEL` pour en changer |
 
-## 6. Limites
+## 6. Relecture de la FAQ (27/12/2026, par Claude)
+
+Les 87 entrées ont été relues : aucun conseil médical, pas de contradiction sur les délais légaux vérifiés (conservation
+du dossier 20 ans, arrêt de travail sous 48 h, devis au-delà de 70 € de dépassement, copie du dossier sous 8 jours ou
+2 mois). Trois corrections :
+
+- `autre-12` contredisait `autre-13` (chambre individuelle à réserver 48 h avant, contre 5 jours) : délais séparés ;
+- `facture-01` : paiement à l'accueil jusqu'à 18 h 30, comme les consultations (`rdv-12`) ;
+- `certificat-06` : ajout du délai de 10 jours pour les formulaires détaillés, annoncé par `certificat-04` et `-11`.
+
+Une 4e modification (retirer « impôts » de `facture-18`) a été annulée : elle ne corrigeait pas une vraie erreur et
+faisait échouer la question de test Q-T-16. Par transparence : cette annulation a été décidée après avoir vu ce
+résultat. Les chiffres du § 2 et du § 3 sont mesurés avec la FAQ corrigée (inchangés : 92 % / 100 %, 44/48, 10/10).
+
+Relue par Claude, qui a aussi aidé à l'écrire : un membre du groupe doit la relire à son tour.
+
+## 7. Limites
 
 - Peu de questions : 48 dans la FAQ et 10 hors FAQ. Un écart de quelques points n'est pas significatif.
 - FAQ et questions ont le même auteur, ce qui rend les résultats optimistes.

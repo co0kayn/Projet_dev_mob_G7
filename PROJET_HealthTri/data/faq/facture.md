@@ -3,7 +3,7 @@
 > Contenu **fictif**, rédigé pour le projet HealthTri (numéros et adresses réservés à la fiction).
 
 ## facture-01 · Moyens de paiement
-Vous pouvez régler par carte bancaire (cartes étrangères acceptées), par chèque, en espèces ou par virement. Le paiement se fait à l'accueil, du lundi au vendredi de 8 h à 18 h, ou en ligne dans la rubrique « Mes factures » du portail patient (portail.clinique.example).
+Vous pouvez régler par carte bancaire (cartes étrangères acceptées), par chèque, en espèces ou par virement. Le paiement se fait à l'accueil, du lundi au vendredi de 8 h à 18 h 30, ou en ligne dans la rubrique « Mes factures » du portail patient (portail.clinique.example).
 
 ## facture-02 · Obtenir une facture détaillée ou un duplicata
 Les factures détaillées et les duplicatas des 5 dernières années sont téléchargeables dans la rubrique « Mes factures » du portail patient. Vous pouvez aussi les demander à facturation@clinique.example en précisant la date de la consultation ou du séjour : l'envoi se fait sous 5 jours ouvrés.

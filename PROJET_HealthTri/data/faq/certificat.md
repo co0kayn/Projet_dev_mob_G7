@@ -18,7 +18,7 @@ En raison du secret médical, les documents destinés à une assurance ou à une
 Seul un médecin peut prescrire, prolonger ou corriger un arrêt de travail, après une consultation. L'arrêt doit être envoyé à l'Assurance maladie et à votre employeur sous 48 heures. Pour une reprise après une opération, demandez un rendez-vous de contrôle ; l'aptitude au poste est évaluée par le médecin du travail.
 
 ## certificat-06 · Délais et modes d'envoi des documents
-Une attestation administrative est prête sous 2 jours ouvrés, un certificat rédigé par un médecin sous 5 jours ouvrés après la consultation. Vous recevez le document sur le portail patient, par courrier, ou à l'accueil sur présentation d'une pièce d'identité. Les certificats déposés sur le portail sont signés électroniquement.
+Une attestation administrative est prête sous 2 jours ouvrés, un certificat rédigé par un médecin sous 5 jours ouvrés après la consultation, et un formulaire détaillé (assurance, prêt, invalidité, justice) sous 10 jours ouvrés. Vous recevez le document sur le portail patient, par courrier, ou à l'accueil sur présentation d'une pièce d'identité. Les certificats déposés sur le portail sont signés électroniquement.
 
 ## certificat-07 · Erreur ou perte d'un certificat
 En cas d'erreur (date, orthographe du nom), renvoyez une copie du document à secretariat@clinique.example en indiquant la correction à faire : le document corrigé est établi sous 3 jours ouvrés. Si vous l'avez perdu, un duplicata gratuit peut être demandé de la même façon.
