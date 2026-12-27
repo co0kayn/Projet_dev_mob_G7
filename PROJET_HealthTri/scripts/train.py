@@ -29,7 +29,7 @@ from healthtri.model import HealthTriModel, decide_priority, make_pipeline  # no
 from healthtri.rules import soin_imminent, urgency_rules  # noqa: E402
 
 CIBLE_RAPPEL_REGLAGE = 0.97
-CIBLE_PRECISION_CONFIANCE = 0.95
+CIBLE_PRECISION_CONFIANCE = 0.94
 GARDE_BASSE_MIN = 0.05
 GRILLE_C = [1, 3, 10, 30]
 REPORTS = ROOT / "reports"

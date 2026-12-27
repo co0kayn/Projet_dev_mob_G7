@@ -50,13 +50,13 @@ comparent pas ; la mesure qui compte est celle sur des messages qui ne viennent 
 |---|---|---|
 | Exactitude catégorie – 58 questions de **test** (jamais regardées pendant le réglage) | 54 % | **60 %** |
 | Exactitude catégorie – 50 questions de réglage (utilisées pour repérer les faiblesses) | 54 % | 78 % |
-| Envoyées en tri manuel (test) | 83 % | 79 % |
-| Exactitude quand le classifieur est confiant (test) | 88 % | **92 %** |
+| Envoyées en tri manuel (test) – seuil 0,85 → **0,70** | 83 % | 79 % → **62 %** |
+| Exactitude quand le classifieur est confiant (test) – seuil 0,85 → **0,70** | 88 % | 92 % (11/12) → **82 % (18/22)** |
 | Fausses « urgente » (réglage, aucune n'est une vraie urgence médicale) | 22 / 50 | 14 / 50 |
 
 Seul le chiffre « test » est honnête (60 %) : le réglage a servi à repérer les faiblesses (certificats jamais reconnus,
 mots de temps pris pour de l'urgence). **L'objectif de 85 % de F1 risque de ne pas être atteint sur le jeu de test
-humain** ; le tri manuel joue son rôle (92 % d'exactitude quand le système est confiant).
+humain** ; le tri manuel joue son rôle (82 % d'exactitude quand le système est confiant, seuil 0,70 ; voir § 5).
 
 ### Rappel « urgente » selon l'approche (validation)
 
@@ -98,7 +98,7 @@ Aucune urgence ratée dans aucun sous-groupe.
 | `seuil_urgent` | 0,26 | Plus haut seuil gardant un rappel urgent ≥ 97 % en hors-échantillon (marge sur 95 %) |
 | `garde_basse` | 0,149 | 1er centile de P(urgente) des urgences non détectées par les règles |
 | Règle « soin imminent » | — | Règle 4 du guide : jamais « basse » si soin / intervention dans les prochains jours |
-| `seuil_confiance` | 0,85 | Exactitude catégorie ≥ 95 % (hors-échantillon) sur les demandes non envoyées en tri manuel |
+| `seuil_confiance` | 0,70 | Exactitude catégorie ≥ 94 % (hors-échantillon) sur les demandes non envoyées en tri manuel (choix du 27/12, voir § 5) |
 
 Règle d'alerte « symptôme » élargie en v3 : signes d'infection d'une plaie (rouge, chaude, gonflée, pus, qui suinte),
 difficulté à respirer, perte de connaissance, vomissements.
@@ -108,9 +108,19 @@ difficulté à respirer, perte de connaissance, vomissements.
 - **Fausses alertes** : 46 % des demandes marquées « urgente » ne le sont pas (validation). C'est le prix d'un rappel
   de 100 %. Une fausse alerte coûte quelques minutes ; une urgence ratée retarde un patient. Elle se voit aussi dans
   les brouillons (« appelez le 15 » ajouté à une réponse sur une facture) : la secrétaire le retire.
-- **Tri manuel élevé** : 69 % sur la validation, 42 à 79 % sur les messages réalistes. Baisser `seuil_confiance`
-  (`CIBLE_PRECISION_CONFIANCE` dans `scripts/train.py`) fait gagner du temps mais laisse passer plus d'erreurs :
-  décision de groupe.
+- **Tri manuel** : avec l'ancien seuil (0,85), 69 % de la validation et 42 à 79 % des messages réalistes partaient en
+  tri manuel. Le seuil a été abaissé à **0,70** (`CIBLE_PRECISION_CONFIANCE` = 0,94 dans `scripts/train.py`), choisi
+  sur la validation et les 50 questions de réglage **avant** toute mesure sur le test :
+
+  | Seuil | Tri manuel – validation | Exactitude des autres – validation | Tri manuel – réglage (50) | Exactitude des autres – réglage |
+  |---|---|---|---|---|
+  | 0,85 | 69 % | 99 % | 42 % | 93 % |
+  | **0,70** | **50 %** | **97 %** | **30 %** | **94 %** |
+
+  (validation : modèle entraîné sur les 1 600 demandes d'entraînement seulement ; réglage : modèle final.)
+  Mesuré ensuite une seule fois sur les 58 questions de test : tri manuel 79 % → 62 %, exactitude quand le système est
+  confiant 92 % → 82 %. Le seuil ne touche pas la priorité (rappel urgent inchangé), et la secrétaire valide toujours
+  chaque demande : une catégorie fausse non envoyée en tri manuel lui coûte une correction, pas un patient oublié.
 - **Normale / basse** se confondent souvent (exactitude priorité 62 %). Pas un critère d'acceptation, mais la piste
   d'amélioration la plus évidente.
 

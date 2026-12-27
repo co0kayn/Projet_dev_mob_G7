@@ -65,12 +65,13 @@ Tout tourne sur la machine (scikit-learn, Ollama) : aucun message ne part vers u
 | F1 macro catégorie – validation synthétique (400) | 56,7 % | 81,7 % |
 | Rappel « urgente » – validation (92 urgences) | 56,5 % | 100 % |
 | Urgente classée « basse » – validation | 0 | 0 |
-| Exactitude catégorie – 58 messages réalistes de test | – | 60 % (92 % quand le système est confiant) |
+| Exactitude catégorie – 58 messages réalistes de test | – | 60 % (82 % quand le système est confiant) |
 
 - **Approche hybride** : rappel urgent 56,5 % avec les règles seules, 95,7 % avec le ML seul, 100 % combinés ;
   urgences implicites : 0 % / 95 % / 100 %.
-- **Coût du rappel élevé** : 46 % des « urgente » prédites sont de fausses alertes ; 69 % des demandes synthétiques
-  partent en tri manuel (seuil de confiance réglé pour 95 % d'exactitude sur les demandes traitées automatiquement).
+- **Coût du rappel élevé** : 46 % des « urgente » prédites sont de fausses alertes ; 50 % des demandes synthétiques
+  partent en tri manuel (seuil de confiance 0,70, réglé pour ~94 % d'exactitude sur les demandes traitées
+  automatiquement ; 69 % avec l'ancien seuil 0,85).
 - **Écart synthétique / réel** : 81,5 % d'exactitude sur la validation contre 60 % sur des messages réalistes.
   L'analyse des erreurs (questions de réglage) a montré des certificats jamais reconnus (« un papier du médecin ») et
   des urgences déclenchées par « hier soir », « ce matin » ; la v3 du générateur a fait passer les messages de test de

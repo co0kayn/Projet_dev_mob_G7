@@ -117,8 +117,8 @@ Ces messages montrent le classifieur sur des demandes qui ne viennent pas du gé
 | | Classifieur v2 | Classifieur v3 |
 |---|---|---|
 | Exactitude de la catégorie | 55 % | **65 %** |
-| Envoyés en tri manuel | 73 % | 75 % |
-| Exactitude quand le classifieur est confiant | 88 % | **92 %** |
+| Envoyés en tri manuel – seuil 0,85 → 0,70 | 73 % | 75 % → **56 %** |
+| Exactitude quand le classifieur est confiant – seuil 0,85 → 0,70 | 88 % | 92 % → **86 %** |
 
 Le tri manuel joue bien son rôle, mais l'objectif de 85 % de F1 risque de ne pas être atteint sur le jeu de test
 humain (détails : [RESULTATS.md](RESULTATS.md)).

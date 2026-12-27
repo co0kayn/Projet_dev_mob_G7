@@ -23,7 +23,7 @@ Entraînement : 1600 demandes / 258 phrases cœur | Validation : 400 demandes / 
     0.80            0.302               0.944
     0.85            0.242               0.951
     0.90            0.189               0.964
-  seuil_confiance = 0.85
+  seuil_confiance = 0.7
 
 [3] Évaluation sur la validation (gabarits jamais vus)
 === Système HealthTri – validation (n=400) ===
@@ -39,7 +39,7 @@ Rappel « urgente » par approche :
    ML seul (argmax)          0.957
 Règles + ML + seuil          1.000
 Urgences implicites (n=40) : règles 0.0%, ML seul 95.0%, combiné 100.0%
-Envoyées en tri manuel : 69.2% | exactitude sur les autres : 66.7%
+Envoyées en tri manuel : 49.8% | exactitude sur les autres : 64.2%
 
 [4] Tests de biais (validation)
 Par style :

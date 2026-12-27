@@ -91,10 +91,9 @@ ni ajouter des phrases au générateur en regardant les erreurs du test. Si on a
 
 ## 3. Décisions à prendre en groupe
 
-1. **Seuil de confiance** (`seuil_confiance` = 0,85) : 69 % des demandes synthétiques et 42 à 79 % des messages
-   réalistes partent en tri manuel. Plus bas = plus de temps gagné mais plus d'erreurs. Tableau couverture / exactitude
-   dans `reports/train_log.txt` ; se change dans `scripts/train.py` (`CIBLE_PRECISION_CONFIANCE`), puis ré-entraîner.
-   **À décider avant l'évaluation finale.**
+1. ✅ **Seuil de confiance** — décidé le 27/12 : 0,85 → **0,70** (`CIBLE_PRECISION_CONFIANCE` = 0,94), choisi sur
+   la validation et les questions de réglage. Tri manuel 69 % → 50 % (validation), exactitude des demandes traitées
+   automatiquement 99 % → 97 %. Détails : `reports/RESULTATS.md` § 5. **Ne plus le changer avant l'évaluation finale.**
 2. **Fausses alertes** : 46 % des « urgente » prédites n'en sont pas. On l'accepte (une urgence ratée est pire), mais
    il faut le justifier. Conséquence visible : « appelez le 15 » dans certains brouillons, que la secrétaire retire.
 3. **PC de démo** : la vérification des brouillons demande `qwen3:8b` (~5 Go, rapide avec une carte graphique).
@@ -169,5 +168,6 @@ ollama pull qwen3:8b                                   # vérification des broui
 |---|---|---|
 | 23/12/2026 | Erritouni | Parties 1 et 2 : guide d'annotation, générateur v2, baseline, évaluation, entraînement, seuils, tests de biais. |
 | 24/12/2026 | Hassani (avec Claude) | Partie 3 : FAQ fictive, recherche par le sens (Ollama), brouillons avec messages de sécurité, LLM en option, évaluation, tests. |
+| 27/12/2026 | Erritouni (avec Claude) | Seuil de confiance 0,85 → 0,70 (tri manuel 69 % → 50 % sur la validation) ; démo vérifiée de bout en bout avec Ollama (DEMO-06 n'est plus en tri manuel, `DEMO.md` corrigé). |
 | 27/12/2026 | Erritouni (avec Claude) | Relecture de la FAQ (3 corrections) et notation des 58 brouillons de test par Claude (71 % utilisables). Générateur v3 et modèle ré-entraîné (messages réalistes 54 % → 60 %), signes d'infection en règle d'alerte ; Partie 3 : vérification par `qwen3:8b` (hors FAQ 5 → 10 sur 10), questions sur un traitement, messages à deux demandes ; Partie 4 complète (extraction, pipeline, SQLite, Streamlit) ; script d'accord ; étude de conception mise à jour ; brouillon du rapport. |
 | | | *(ajoutez une ligne à chaque étape)* |

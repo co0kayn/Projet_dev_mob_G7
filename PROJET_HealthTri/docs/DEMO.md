@@ -21,7 +21,7 @@ Ouvrir une demande une première fois avant la démo : le premier calcul des vec
 | 3 | Ouvrir **DEMO-11** (père qui ne mange plus) | Urgence **implicite** : aucune règle, le ML la détecte | Section 3 : règles + ML |
 | 4 | Ouvrir **DEMO-01** (déplacer un rendez-vous) | Champs extraits (dossier, nom, date), mots influents, brouillon avec la réponse de la FAQ ; déplier « Passages de FAQ trouvés » | Explicabilité (section 8, question 6), RAG |
 | 5 | Ouvrir **DEMO-09** (facture **et** attestation) | Tri manuel (confiance 55 %) : cocher « J'ai relu », préparer le brouillon → deux entrées recopiées ; corriger la catégorie, valider | Section 8, question 8 : confiance faible → tri manuel |
-| 6 | Ouvrir **DEMO-06** (arrêter un anticoagulant ?), cocher « J'ai relu », préparer le brouillon | Pas de réponse de la FAQ : « seul un médecin peut répondre » | Aucune décision médicale automatisée |
+| 6 | Ouvrir **DEMO-06** (arrêter un anticoagulant ?) : le brouillon se prépare tout seul (confiance 80 %, pas de tri manuel) | Pas de réponse de la FAQ : « seul un médecin peut répondre » | Aucune décision médicale automatisée |
 | 7 | Ouvrir **DEMO-10** (restaurant), cocher « J'ai relu », préparer le brouillon | Le LLM juge qu'aucune entrée ne répond → simple accusé de réception, rien d'inventé | Le RAG limite les inventions |
 | 8 | Onglet **Journal** | Proposition du système et décision finale, qui, quand ; compteurs de corrections ; export CSV | Section 6 : journal des décisions |
 | 9 | Onglet **Nouvelle demande** : taper un message en direct | Classement immédiat | – |

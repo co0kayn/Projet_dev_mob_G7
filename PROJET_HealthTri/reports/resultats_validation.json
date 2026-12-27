@@ -4,7 +4,7 @@
     "C_prio": 1,
     "seuil_urgent": 0.26,
     "garde_basse": 0.149,
-    "seuil_confiance": 0.85
+    "seuil_confiance": 0.7
   },
   "validation": {
     "n": 400,
@@ -30,8 +30,8 @@
     "ML seul": 0.95,
     "combiné": 1.0
   },
-  "tri_manuel": 0.6925,
-  "exactitude_hors_tri_manuel": 0.6667,
+  "tri_manuel": 0.4975,
+  "exactitude_hors_tri_manuel": 0.6418,
   "biais": {
     "style": [
       {
