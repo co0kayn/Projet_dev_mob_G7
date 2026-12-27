@@ -1,10 +1,12 @@
 # Résultats – Parties 1 et 2 (données, évaluation, entraînement)
 
-> Ce qui reste à faire (jeu de test humain, accord entre annotateurs, évaluation finale) :
-> voir [docs/NOTES_SUITE.md](../docs/NOTES_SUITE.md).
+> Ce qui reste à faire (accord entre annotateurs, relectures) : voir [docs/NOTES_SUITE.md](../docs/NOTES_SUITE.md).
 
-> ⚠️ Deux mesures provisoires, aucune ne remplace le **jeu de test humain** de 300 demandes
-> (`python scripts/evaluate.py`), qui donnera les chiffres définitifs du rapport :
+> **Jeu de test (300 demandes, écrites par Claude, mesuré une seule fois le 27/12)** : F1 macro catégorie **90,6 %**
+> (baseline 67,1 %), rappel « urgente » **98,4 %** (1 ratée / 64 ; baseline 42,2 %), **0** urgente classée « basse ».
+> Critères d'acceptation atteints. Détails et analyse des erreurs : [docs/RAPPORT.md](../docs/RAPPORT.md) § 4.1 et
+> `reports/evaluation_test.txt`. ⚠️ Ces chiffres sont **optimistes** : l'auteur du test est aussi celui du générateur.
+> Les deux autres mesures ci-dessous restent utiles pour le relativiser :
 > - la **validation synthétique** (400 demandes construites avec des phrases jamais vues à l'entraînement) ;
 > - **108 messages réalistes** écrits pour la Partie 3 (`data/test/rag_questions.csv`), qui ne viennent pas du générateur.
 
@@ -55,8 +57,8 @@ comparent pas ; la mesure qui compte est celle sur des messages qui ne viennent 
 | Fausses « urgente » (réglage, aucune n'est une vraie urgence médicale) | 22 / 50 | 14 / 50 |
 
 Seul le chiffre « test » est honnête (60 %) : le réglage a servi à repérer les faiblesses (certificats jamais reconnus,
-mots de temps pris pour de l'urgence). **L'objectif de 85 % de F1 risque de ne pas être atteint sur le jeu de test
-humain** ; le tri manuel joue son rôle (82 % d'exactitude quand le système est confiant, seuil 0,70 ; voir § 5).
+mots de temps pris pour de l'urgence). Sur le jeu de test écrit par Claude, le F1 atteint 90,6 % (voir l'encadré
+en haut) ; l'écart avec ces 60 % montre que ce test est optimiste. Le tri manuel joue son rôle (82 % d'exactitude quand le système est confiant, seuil 0,70 ; voir § 5).
 
 ### Rappel « urgente » selon l'approche (validation)
 

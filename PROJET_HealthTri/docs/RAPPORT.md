@@ -2,9 +2,9 @@
 
 Projet 6 · Hassani / Elhamzaoui / Lafdaigui / Erritouni
 
-> **Brouillon à compléter par le groupe.** Les cases 🔲 attendent le jeu de test humain (`scripts/evaluate.py`) ou
-> l'accord entre annotateurs (`scripts/agreement.py`). Ne pas remplacer ces chiffres par ceux de la validation
-> synthétique. Détails : [reports/RESULTATS.md](../reports/RESULTATS.md), [reports/RESULTATS_RAG.md](../reports/RESULTATS_RAG.md).
+> **Brouillon à compléter par le groupe.** Le jeu de test (300 demandes) a été écrit par Claude et évalué une fois
+> le 27/12 (§ 4.1). Les cases 🔲 restantes attendent l'accord entre annotateurs (`scripts/agreement.py`) et les
+> relectures du groupe. Détails : [reports/RESULTATS.md](../reports/RESULTATS.md), [reports/RESULTATS_RAG.md](../reports/RESULTATS_RAG.md).
 
 ## 1. Problème et utilisateur
 
@@ -38,25 +38,48 @@ Tout tourne sur la machine (scikit-learn, Ollama) : aucun message ne part vers u
 | Demandes synthétiques | Générateur compositionnel (phrase cœur + indice de priorité + habillage + fautes / style SMS) | 2 000 (1 600 entraînement, 400 validation sur des phrases jamais vues) |
 | FAQ fictive | Rédigée par le groupe avec l'aide de Claude, relue par Claude (3 corrections) 🔲 *et par le groupe* | 87 entrées, ~5 000 mots |
 | Messages réalistes (Partie 3) | Rédigés avec l'aide de Claude | 108 (50 réglage, 58 test) |
-| **Jeu de test humain** | 75 demandes écrites à la main par chaque membre | 🔲 300 (dont 🔲 urgentes, 🔲 implicites) |
+| **Jeu de test** | Écrit par **Claude** (le groupe n'a pas pu l'écrire), en suivant le guide d'annotation, sans faire tourner le modèle pendant la rédaction ; `auteur` = Claude | 300 : 50 par catégorie, 64 urgentes dont 44 implicites, 83 avec fautes ou style SMS, 40 très courtes, 20 longues |
 | Démonstration | Messages fictifs | 14 |
 
-**Accord entre annotateurs** (50 demandes ré-annotées par membre) : catégorie 🔲 % (kappa 🔲), priorité 🔲 %
-(kappa 🔲). 🔲 *Guide modifié après discussion des désaccords : oui / non, quoi.*
+**Accord entre annotateurs** (50 demandes du test ré-annotées par un membre sans voir les étiquettes,
+`data/test/a_reannoter.csv`) : catégorie 🔲 % (kappa 🔲), priorité 🔲 % (kappa 🔲).
+🔲 *Guide modifié après discussion des désaccords : oui / non, quoi.*
 
 ## 4. Résultats
 
-### 4.1 Jeu de test humain (chiffres définitifs)
+### 4.1 Jeu de test (300 demandes écrites par Claude, mesuré une seule fois)
 
 | Métrique | Baseline mots-clés | HealthTri | Objectif | |
 |---|---|---|---|---|
-| F1 macro catégorie | 🔲 | 🔲 | ≥ 85 % | 🔲 |
-| Rappel « urgente » | 🔲 | 🔲 | ≥ 95 % | 🔲 |
-| Urgente classée « basse » | 🔲 | 🔲 | 0 | 🔲 |
-| Envoyées en tri manuel | – | 🔲 | – | |
+| F1 macro catégorie | 67,1 % | **90,6 %** | ≥ 85 % | ✅ |
+| Rappel « urgente » | 42,2 % (37 ratées / 64) | **98,4 %** (1 ratée / 64) | ≥ 95 % | ✅ |
+| Urgente classée « basse » | 0 | **0** | 0 | ✅ |
+| Précision « urgente » | 77,1 % | 49,6 % | – | |
+| Exactitude priorité (3 classes) | 63,0 % | 69,0 % | – | |
+| Envoyées en tri manuel | – | 22,7 % (exactitude catégorie des autres : 95,3 %) | – | |
 
-🔲 *Par style (propre / fautes / SMS) et par auteur : copier le tableau de `scripts/evaluate.py`.*
-🔲 *Analyse des erreurs (`reports/predictions_test.csv`) : chaque urgence ratée, les confusions fréquentes.*
+Sortie complète : `reports/evaluation_test.txt` ; prédictions : `reports/predictions_test.csv` ;
+matrices : `reports/confusion_test.png`.
+
+**Par style** :
+
+| Style | n | Exactitude catégorie | F1 macro | Rappel urgent (n urgentes) | Urgente → basse |
+|---|---|---|---|---|---|
+| propre | 217 | 88,9 % | 89,0 % | 100 % (47) | 0 |
+| fautes | 40 | 92,5 % | 90,8 % | 100 % (9) | 0 |
+| SMS | 43 | 97,7 % | 96,9 % | 87,5 % (8) | 0 |
+
+Un seul auteur (Claude) : pas de comparaison par auteur possible.
+
+**Analyse des erreurs** :
+- **Urgence ratée (1)** : T-C-291, « jai oublié ma pompe a insuline dans la chambre 305 en sortant ce matin, je peux
+  venir la chercher quand ?? » → prédite `normale`. Urgence implicite (traitement interrompu) sans aucun mot de santé
+  inquiétant ; elle n'est pas classée « basse » grâce à la garde. 43 des 44 urgences implicites sont détectées.
+- **Fausses alertes** : 64 demandes non urgentes prédites « urgente » (48 normales, 16 basses), dont des pièges
+  « URGENT !!! enfin pas vraiment ». C'est le coût assumé du rappel élevé.
+- **Confusions de catégorie** les plus fréquentes : `autre` → `rdv` (7, ex. horaires de sortie, transport) et
+  `autre` → `reclamation` (4) ; `rectification_dossier` → `reclamation` (3, messages au ton fâché). `certificat` est
+  parfait (50 / 50).
 
 ### 4.2 Mesures intermédiaires
 
@@ -75,7 +98,11 @@ Tout tourne sur la machine (scikit-learn, Ollama) : aucun message ne part vers u
 - **Écart synthétique / réel** : 81,5 % d'exactitude sur la validation contre 60 % sur des messages réalistes.
   L'analyse des erreurs (questions de réglage) a montré des certificats jamais reconnus (« un papier du médecin ») et
   des urgences déclenchées par « hier soir », « ce matin » ; la v3 du générateur a fait passer les messages de test de
-  54 % à 60 %. 🔲 *Commenter le résultat du jeu de test au regard de cet écart.*
+  54 % à 60 %. **Le jeu de test donne 90,6 %, bien plus que les 60 % des messages réalistes** : il a été écrit par
+  Claude, qui a aussi écrit le générateur et la FAQ. Il partage donc sa façon de formuler les demandes, et ses
+  scores sont **optimistes**. Le chiffre des messages réalistes (60 %) reste l'estimation la plus prudente pour de
+  vraies demandes. Les critères d'acceptation sont atteints sur ce jeu de test, mais il faudrait les confirmer sur des
+  demandes écrites par d'autres personnes (ou de vraies demandes anonymisées) avant tout usage réel.
 
 ### 4.3 Brouillons de réponse
 
@@ -129,6 +156,8 @@ ré-entraîner. Une demande en tri manuel n'a pas de brouillon avant relecture. 
 ## 7. Limites et suite
 
 - Entraînement sur données synthétiques : performance plus basse sur des messages réels (60 % sur des messages réalistes).
+- Jeu de test écrit par Claude, comme le générateur : les critères sont atteints (F1 90,6 %, rappel urgent 98,4 %),
+  mais sur des demandes proches de celles du générateur. À confirmer sur des demandes écrites par d'autres personnes.
 - Fausses alertes nombreuses (choix assumé) et tri manuel élevé : à régler avec les secrétaires.
 - Un seul message traité par brouillon et au plus deux demandes ; noms en style SMS non extraits.
 - Vérification des brouillons dépendante d'un modèle de ~5 Go.

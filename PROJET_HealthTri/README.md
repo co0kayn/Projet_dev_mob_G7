@@ -3,7 +3,7 @@
 Projet 6 · Hassani / Elhamzaoui / Lafdaigui / Erritouni
 
 > 📌 **Vous reprenez le projet ? Lisez d'abord [docs/NOTES_SUITE.md](docs/NOTES_SUITE.md)** : état d'avancement,
-> ce qui reste à faire (jeu de test humain, accord entre annotateurs, relectures) et comment continuer.
+> ce qui reste à faire (accord entre annotateurs, relectures) et comment continuer.
 
 HealthTri aide la secrétaire d'une clinique à trier les demandes des patients :
 
@@ -51,7 +51,7 @@ Scénario de démonstration : [docs/DEMO.md](docs/DEMO.md).
 .\.venv\Scripts\python.exe scripts\generate_data.py       # 2 000 demandes synthétiques (graine fixe)
 .\.venv\Scripts\python.exe scripts\baseline.py            # baseline mots-clés
 .\.venv\Scripts\python.exe scripts\train.py               # entraîne, règle les seuils, tests de biais, sauvegarde
-.\.venv\Scripts\python.exe scripts\evaluate.py            # jeu de test humain data/test/test.csv (une seule fois)
+.\.venv\Scripts\python.exe scripts\evaluate.py            # jeu de test data/test/test.csv (déjà lancé le 27/12 : une seule fois)
 .\.venv\Scripts\python.exe scripts\agreement.py           # accord entre annotateurs sur le jeu de test
 .\.venv\Scripts\python.exe scripts\evaluate_rag.py        # recherche dans la FAQ
 .\.venv\Scripts\python.exe scripts\evaluate_drafts.py     # brouillons complets, à noter à la main

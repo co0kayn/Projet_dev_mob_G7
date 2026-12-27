@@ -120,8 +120,8 @@ Ces messages montrent le classifieur sur des demandes qui ne viennent pas du gé
 | Envoyés en tri manuel – seuil 0,85 → 0,70 | 73 % | 75 % → **56 %** |
 | Exactitude quand le classifieur est confiant – seuil 0,85 → 0,70 | 88 % | 92 % → **86 %** |
 
-Le tri manuel joue bien son rôle, mais l'objectif de 85 % de F1 risque de ne pas être atteint sur le jeu de test
-humain (détails : [RESULTATS.md](RESULTATS.md)).
+Le tri manuel joue bien son rôle. Sur le jeu de test de 300 demandes (écrit par Claude), le F1 atteint 90,6 % ;
+l'écart avec ces messages réalistes montre que ce test est optimiste (détails : [RESULTATS.md](RESULTATS.md)).
 
 ## 5. Réglages
 

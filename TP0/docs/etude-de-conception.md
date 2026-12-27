@@ -27,10 +27,10 @@ Nom : Hassani /Elhamzaoui / Lafdaigui/ Erritouni  · Version : 2, mise à jour a
 | Demandes synthétiques (générées par script / LLM) | Générées par le groupe, libres d'usage | 2 000 demandes étiquetées | Non (noms et numéros inventés) |
 | FAQ et procédures de la clinique (fictives) | Rédigées par le groupe (avec l'aide de Claude) | 87 entrées, ~5 000 mots, un fichier par catégorie | Non |
 | Messages réalistes pour régler et tester la recherche dans la FAQ | Rédigés par le groupe (avec l'aide de Claude) | 108 (50 réglage, 58 test) | Non |
-| Jeu de test annoté à la main | Créé par le groupe | 300 demandes | Non |
+| Jeu de test annoté | Écrit et annoté par Claude (le groupe n'a pas pu l'écrire) ; 50 demandes à ré-annoter par un membre du groupe pour mesurer l'accord | 300 demandes | Non |
 
 ## 5. Métriques, baseline et critères d'acceptation
-- Baseline et son résultat : tri par mots-clés. Sur la validation synthétique : F1 macro catégorie 56,7 %, rappel « urgent » 56,5 %. Sur le jeu de test de 300 demandes : à mesurer (`scripts/evaluate.py`).
+- Baseline et son résultat : tri par mots-clés. Sur la validation synthétique : F1 macro catégorie 56,7 %, rappel « urgent » 56,5 %. Sur le jeu de test de 300 demandes (écrites par Claude, mesuré une fois) : F1 macro catégorie 67,1 %, rappel « urgent » 42,2 % (HealthTri : 90,6 % et 98,4 %, 0 urgente classée « basse »).
 - Métrique principale et pourquoi : le rappel sur la classe « urgent », car manquer une urgence est l'erreur la plus grave. On suit aussi le F1 macro pour les catégories.
 - Critères d'acceptation : rappel « urgent » ≥ 95 % et F1 macro ≥ 85 % sur le jeu de test de 300 demandes. Aucune demande urgente ne doit être classée « basse priorité ».
 

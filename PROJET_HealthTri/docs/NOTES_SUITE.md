@@ -1,6 +1,6 @@
 # Notes de passation – où on en est et ce qu'il reste à faire
 
-*Dernière mise à jour : 27/12/2026 – les 4 parties sont codées et testées ; il reste les tâches humaines (§ 2).*
+*Dernière mise à jour : 27/12/2026 – les 4 parties sont codées et testées ; jeu de test écrit (par Claude) et évalué ; il reste l'accord entre annotateurs et les relectures (§ 2).*
 
 À lire en premier. Résultats détaillés : [reports/RESULTATS.md](../reports/RESULTATS.md) (Parties 1 et 2),
 [reports/RESULTATS_RAG.md](../reports/RESULTATS_RAG.md) (Partie 3), brouillon du rapport : [RAPPORT.md](RAPPORT.md),
@@ -12,43 +12,46 @@ scénario de démonstration : [DEMO.md](DEMO.md).
 
 | Partie | État | Ce qui reste |
 |---|---|---|
-| **1 – Données et évaluation** | 🟡 Code terminé (générateur, baseline, évaluation, accord entre annotateurs) | **Jeu de test humain** (§ 2.1), accord (§ 2.2), évaluation finale (§ 2.3) |
+| **1 – Données et évaluation** | 🟡 Jeu de test écrit par Claude et évalué (§ 2.1, § 2.3) | **Accord entre annotateurs** (§ 2.2) |
 | **2 – Classification** | ✅ Modèle v3 entraîné | Rien, sauf décisions de groupe (§ 3) |
 | **3 – RAG / brouillons** | ✅ Recherche + vérification par le LLM + brouillons | Relectures humaines (§ 2.4) |
 | **4 – Extraction, pipeline, interface, journal** | ✅ Extraction regex, pipeline, SQLite, interface Streamlit | Répéter la démo (§ 2.5) |
 | Étude de conception | ✅ Mise à jour (sections 3 à 9) | Relire ensemble |
 
-### Résultats actuels (provisoires)
+### Résultats
 
 | | Baseline mots-clés | HealthTri | Objectif |
 |---|---|---|---|
-| F1 macro catégorie – validation synthétique | 56,7 % | **81,7 %** | ≥ 85 % ❌ |
-| Exactitude catégorie – 58 messages réalistes de test | – | **60 %** | – |
-| Rappel « urgente » – validation | 56,5 % | **100 %** | ≥ 95 % ✅ |
-| Urgente classée « basse » – validation | 0 | **0** | 0 ✅ |
+| **F1 macro catégorie – jeu de test (300)** | 67,1 % | **90,6 %** | ≥ 85 % ✅ |
+| **Rappel « urgente » – jeu de test** | 42,2 % | **98,4 %** (1 ratée / 64) | ≥ 95 % ✅ |
+| **Urgente classée « basse » – jeu de test** | 0 | **0** | 0 ✅ |
+| F1 macro catégorie – validation synthétique | 56,7 % | 81,7 % | – |
+| Exactitude catégorie – 58 messages réalistes de test | – | 60 % | – |
 
-⚠️ Les chiffres du rapport sont ceux du **jeu de test humain** (§ 2.3), pas ceux-ci. L'objectif de 85 % de F1
-risque de ne pas être atteint : il faut le dire et l'analyser honnêtement (tri manuel, données synthétiques).
+⚠️ Le jeu de test a été **écrit par Claude**, qui a aussi écrit le générateur : ses scores sont optimistes (90,6 %
+contre 60 % sur les messages réalistes). Le rapport le dit (§ 4.1 et 4.2) ; ne pas le présenter comme écrit par le groupe.
 
 ---
 
-## 2. Ce qui reste à faire (tâches humaines – Claude ne doit pas les faire à votre place)
+## 2. Ce qui reste à faire (tâches humaines)
 
-### 2.1 Écrire le jeu de test humain – **tout le groupe** – BLOQUANT
+### 2.1 Jeu de test – ✅ écrit par Claude le 27/12
 
-- [ ] Chaque membre écrit **75 demandes** en suivant [guide_annotation.md](guide_annotation.md), § 3.
-- [ ] **Avant d'écrire, ne pas ouvrir** : `scripts/generate_data.py`, `data/processed/synthetic.csv`,
-      `data/test/rag_questions.csv`, `data/faq/`, `data/demo/` (sinon le test ressemble à ce que le système a vu).
-- [ ] Partir de `data/test/test_template.csv` (supprimer les 3 lignes d'exemple), une ligne par demande.
-- [ ] Rassembler les 4 fichiers dans **un seul** `data/test/test.csv` (mêmes colonnes).
-- [ ] Vérifier qu'il y a **au moins 60 demandes `urgente`** au total (dont ≥ 20 implicites).
+- [x] `data/test/test.csv` : 300 demandes (`T-C-001` à `T-C-300`, `auteur` = Claude), 50 par catégorie, 64 urgentes
+      dont 44 implicites, 83 avec fautes ou style SMS, 40 très courtes, 20 longues, pièges du guide.
+      Écrites sans faire tourner le modèle ; aucune n'est identique à une demande d'entraînement, une question RAG ou
+      un message de démo. Limite : même auteur que le générateur, donc scores optimistes.
+- [ ] (Facultatif, mieux) Si le groupe a le temps, ajouter ses propres demandes (`auteur` = son nom) : le tableau
+      « par auteur » de `evaluate.py` montrera alors l'écart entre les demandes de Claude et les vôtres.
 
 Colonnes : `id, text, category, priority, auteur, style, remarque`. Valeurs autorisées : `healthtri/schema.py`.
 
 ### 2.2 Accord entre annotateurs – script prêt
 
-- [ ] Chaque membre ré-annote **50 demandes d'un autre membre** sans voir ses étiquettes :
-      `data/test/reannotation_<initiale>.csv`, colonnes `id, category, priority` (modèle : `reannotation_template.csv`).
+- [ ] **Un membre au moins** ré-annote les 50 demandes de `data/test/a_reannoter.csv` (texte seul, sans les
+      étiquettes) **sans ouvrir `test.csv`**, en suivant le guide, puis enregistre le fichier sous
+      `data/test/reannotation_<initiale>.csv` (colonnes `id, category, priority` remplies). Claude ne peut pas le
+      faire : l'accord doit être mesuré entre deux personnes différentes.
 - [ ] Lancer `.\.venv\Scripts\python.exe scripts\agreement.py` : taux d'accord et kappa de Cohen par étiquette et par
       annotateur ; désaccords dans `reports/accord_desaccords.csv` (les urgences en désaccord d'abord).
 - [ ] Si l'accord est < 80 % : discuter des désaccords, préciser le guide, corriger les étiquettes du test.
@@ -63,9 +66,10 @@ Colonnes : `id, text, category, priority, auteur, style, remarque`. Valeurs auto
 Affiche la baseline **et** HealthTri sur le même jeu, par classe, par `style` et par `auteur`, et écrit
 `reports/predictions_test.csv` + `reports/confusion_test.png`.
 
-- [ ] Reporter le score de la baseline dans l'étude de conception, section 5 (« à mesurer »).
-- [ ] Reporter les scores dans [RAPPORT.md](RAPPORT.md) (les cases « à compléter »), avec les tests de biais.
-- [ ] Analyser les erreurs dans `reports/predictions_test.csv` (surtout toute urgence ratée).
+- [x] Lancée une fois le 27/12 (sortie : `reports/evaluation_test.txt`). **Ne plus la relancer pour régler quoi que
+      ce soit.**
+- [x] Score de la baseline reporté dans l'étude de conception, section 5.
+- [x] Scores, tests de biais et analyse des erreurs reportés dans [RAPPORT.md](RAPPORT.md) § 4.1.
 
 ⚠️ **Règle d'or** : le jeu de test sert à mesurer **une seule fois**. Ne jamais ré-entraîner, ni changer un seuil,
 ni ajouter des phrases au générateur en regardant les erreurs du test. Si on améliore après coup, le dire dans le rapport.
@@ -80,7 +84,7 @@ ni ajouter des phrases au générateur en regardant les erreurs du test. Si on a
       s'il n'est pas d'accord : c'est ce qui en fait une évaluation humaine.
 - [ ] **Ajouter vos propres questions** dans `data/test/rag_questions.csv` (`split` = `test`), dont des messages avec
       symptômes, des questions sur un traitement et des questions hors sujet, puis relancer
-      `scripts/evaluate_rag.py` et `scripts/evaluate_drafts.py`. **Après** avoir écrit vos 75 demandes du § 2.1.
+      `scripts/evaluate_rag.py` et `scripts/evaluate_drafts.py`.
 
 ### 2.5 Démonstration et rapport
 
@@ -168,6 +172,7 @@ ollama pull qwen3:8b                                   # vérification des broui
 |---|---|---|
 | 23/12/2026 | Erritouni | Parties 1 et 2 : guide d'annotation, générateur v2, baseline, évaluation, entraînement, seuils, tests de biais. |
 | 24/12/2026 | Hassani (avec Claude) | Partie 3 : FAQ fictive, recherche par le sens (Ollama), brouillons avec messages de sécurité, LLM en option, évaluation, tests. |
+| 27/12/2026 | Erritouni (avec Claude) | Jeu de test de 300 demandes écrit par Claude et évalué une fois : F1 90,6 %, rappel urgent 98,4 %, 0 urgente → basse (scores optimistes, même auteur que le générateur) ; fichier `a_reannoter.csv` pour l'accord. |
 | 27/12/2026 | Erritouni (avec Claude) | Seuil de confiance 0,85 → 0,70 (tri manuel 69 % → 50 % sur la validation) ; démo vérifiée de bout en bout avec Ollama (DEMO-06 n'est plus en tri manuel, `DEMO.md` corrigé). |
 | 27/12/2026 | Erritouni (avec Claude) | Relecture de la FAQ (3 corrections) et notation des 58 brouillons de test par Claude (71 % utilisables). Générateur v3 et modèle ré-entraîné (messages réalistes 54 % → 60 %), signes d'infection en règle d'alerte ; Partie 3 : vérification par `qwen3:8b` (hors FAQ 5 → 10 sur 10), questions sur un traitement, messages à deux demandes ; Partie 4 complète (extraction, pipeline, SQLite, Streamlit) ; script d'accord ; étude de conception mise à jour ; brouillon du rapport. |
 | | | *(ajoutez une ligne à chaque étape)* |

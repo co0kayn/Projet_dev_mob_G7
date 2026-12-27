@@ -1,0 +1,51 @@
+=== Baseline mots-clés – test (n=300) ===
+Catégorie  : exactitude 67.7% | F1 macro 67.1%  [NON >= 85 %]
+Priorité   : exactitude 63.0% | F1 macro 55.5%
+Urgent     : rappel 42.2% [NON >= 95 %] | précision 77.1% | ratées 37/64 | urgente->basse : 0 [OK  = 0]
+Catégorie ET priorité justes : 41.3%
+Critères d'acceptation : NON ATTEINTS
+
+=== HealthTri – test (n=300) ===
+Catégorie  : exactitude 90.7% | F1 macro 90.6%  [OK  >= 85 %]
+Priorité   : exactitude 69.0% | F1 macro 69.2%
+Urgent     : rappel 98.4% [OK  >= 95 %] | précision 49.6% | ratées 1/64 | urgente->basse : 0 [OK  = 0]
+Catégorie ET priorité justes : 63.3%
+Critères d'acceptation : ATTEINTS
+Envoyées en tri manuel : 22.7%
+
+--- Catégories ---
+                       precision    recall  f1-score   support
+
+                  rdv      0.810     0.940     0.870        50
+              facture      0.959     0.940     0.949        50
+           certificat      1.000     1.000     1.000        50
+rectification_dossier      0.957     0.880     0.917        50
+          reclamation      0.836     0.920     0.876        50
+                autre      0.905     0.760     0.826        50
+
+             accuracy                          0.907       300
+            macro avg      0.911     0.907     0.906       300
+         weighted avg      0.911     0.907     0.906       300
+
+--- Priorités ---
+              precision    recall  f1-score   support
+
+     urgente      0.496     0.984     0.660        64
+     normale      0.824     0.587     0.686       143
+       basse      0.845     0.645     0.732        93
+
+    accuracy                          0.690       300
+   macro avg      0.722     0.739     0.692       300
+weighted avg      0.760     0.690     0.694       300
+
+Par style :
+ style   n  cat_accuracy  cat_f1_macro  urgent_recall  n_urgent  urgent_as_basse
+fautes  40         0.925         0.908          1.000         9                0
+propre 217         0.889         0.890          1.000        47                0
+   sms  43         0.977         0.969          0.875         8                0
+
+Par auteur :
+auteur   n  cat_accuracy  cat_f1_macro  urgent_recall  n_urgent  urgent_as_basse
+Claude 300         0.907         0.906          0.984        64                0
+
+Prédictions -> reports/predictions_test.csv | matrices -> reports/confusion_test.png
